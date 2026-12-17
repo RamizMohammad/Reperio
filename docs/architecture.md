@@ -14,7 +14,7 @@ database and rendered by a generic viewer, so new manuals never require frontend
                                  │
                  ┌───────────────┼────────────────┐
                  ▼               ▼                ▼
-            PostgreSQL      MinIO / S3       content/ (YAML seed
+            PostgreSQL     volume / S3       content/ (YAML seed
            (structured     (images, Lottie,   library, loaded by
              content)       glTF, uploads)    `reperio seed`)
 ```
@@ -24,7 +24,7 @@ database and rendered by a generic viewer, so new manuals never require frontend
 | Frontend | React 18, TypeScript, Vite, Tailwind, Framer Motion, React Three Fiber, lottie-react, TanStack Query | Public site, manual viewer, diagram/3D viewer, troubleshooting runner, dashboard, admin CMS |
 | Backend | FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, PyJWT | REST API, auth, content validation, revisions, search, moderation |
 | Database | PostgreSQL 16 (JSONB, pg_trgm) | All structured content and user data |
-| Media | S3-compatible object storage (MinIO in compose), local-disk fallback | Uploaded images, Lottie JSON, glTF models |
+| Media | Local disk (a Docker volume in compose) by default, or any S3-compatible object storage | Uploaded images, Lottie JSON, glTF models |
 | Edge | nginx | TLS termination point, static files, proxying, caching headers |
 
 ## Backend modules
@@ -88,5 +88,5 @@ frontend/src
 
 ## Deployment
 
-`docker compose up` starts postgres, minio, backend (runs migrations and optional seed on start),
+`docker compose up` starts postgres, backend (runs migrations and optional seed on start),
 and nginx serving the built frontend. See `deployment.md`.

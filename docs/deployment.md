@@ -2,10 +2,12 @@
 
 ## Run everything with Docker Compose
 
-1. Copy the environment template and change every secret:
+1. Copy the environment template, then set the two required secrets in `.env`,
+   `REPERIO_SECRET_KEY` and `POSTGRES_PASSWORD`. Compose stops with "required variable ... is
+   missing a value" if either is empty.
    ```bash
    cp .env.example .env
-   python -c "import secrets; print(secrets.token_urlsafe(48))"   # use for REPERIO_SECRET_KEY
+   python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # paste as REPERIO_SECRET_KEY
    ```
 2. Build and start:
    ```bash
@@ -22,9 +24,12 @@ What starts:
 | Service | Purpose |
 |---|---|
 | `postgres` | PostgreSQL 16, data in the `pgdata` volume |
-| `minio` | S3-compatible media storage, data in `miniodata`; console on `127.0.0.1:9001` |
 | `backend` | FastAPI on port 8000 (internal). Runs `alembic upgrade head` on start, then loads the sample library when `REPERIO_SEED_ON_START=true` (idempotent) |
-| `web` | nginx serving the built frontend, proxying `/api` and `/media` to the backend |
+| `web` | nginx serving the built frontend, proxying `/api` and `/media` to the backend; starts once the backend is healthy |
+
+Uploaded media goes to the `mediadata` volume. To use AWS S3 or another S3-compatible service
+instead, set `REPERIO_STORAGE_BACKEND=s3` and the `REPERIO_S3_*` values in `.env`; the bucket is
+created if it doesn't exist.
 
 The backend refuses to start with `REPERIO_ENV=production` and the default secret key.
 
@@ -84,5 +89,5 @@ the admin CMS is stored as database revisions; the YAML is only the starting lib
 
 ## Backups
 
-Back up the `pgdata` volume (or `pg_dump`) and the MinIO bucket. Manual history is kept as
+Back up the `pgdata` volume (or `pg_dump`) and the `mediadata` volume, or your S3 bucket. Manual history is kept as
 immutable revisions in the database, so a database backup covers all content.

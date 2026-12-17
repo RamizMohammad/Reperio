@@ -62,7 +62,7 @@ class S3Storage:
         )
         try:
             self.client.head_bucket(Bucket=self.bucket)
-        except Exception:  # bucket missing on a fresh MinIO
+        except Exception:  # bucket missing on a fresh S3-compatible service
             self.client.create_bucket(Bucket=self.bucket)
 
     def put(self, key: str, data: bytes, content_type: str) -> None:

@@ -6,12 +6,12 @@ progress tracking and an admin CMS.
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber
 - **Backend:** FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL
-- **Infra:** Docker Compose, nginx, MinIO (S3-compatible media storage)
+- **Infra:** Docker Compose, nginx; media on a volume or any S3-compatible storage
 
 ## Quick start
 
 ```bash
-cp .env.example .env        # then change every secret
+cp .env.example .env        # then set REPERIO_SECRET_KEY and POSTGRES_PASSWORD (required)
 docker compose up -d --build
 docker compose exec backend python -m app.cli create-user --email you@example.com --role admin
 ```

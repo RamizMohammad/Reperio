@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_json: bool = True
 
-    # Media storage: "s3" (MinIO/S3) or "local"
+    # Media storage: "local" (a directory or volume) or "s3" (AWS S3 or any S3-compatible service)
     storage_backend: str = "local"
     local_media_dir: str = "./media-data"
     s3_endpoint_url: str | None = None
@@ -29,6 +29,12 @@ class Settings(BaseSettings):
 
     seed_on_start: bool = False
     content_dir: str = "./content"
+
+    @field_validator("s3_endpoint_url", "s3_access_key", "s3_secret_key", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, v):
+        # Docker Compose passes unset optional values as empty strings.
+        return v or None
 
     @model_validator(mode="after")
     def _production_needs_a_real_secret(self):
