@@ -1,0 +1,58 @@
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-paper; }
+  a { @apply underline-offset-2; }
+  ::selection { @apply bg-signal-soft; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-graphite disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-graphite-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-graphite-light hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-danger px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded border border-graphite-line bg-surface text-ink hover:bg-paper disabled:opacity-40;
+  }
+  .input {
+    @apply w-full rounded border border-graphite-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-graphite-light focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal;
+  }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .card { @apply rounded border border-graphite-line bg-surface; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-sm border border-graphite-line bg-surface px-2 py-1 text-xs text-ink;
+  }
+  .page { @apply mx-auto w-full max-w-page px-4 sm:px-6; }
+  .eyebrow { @apply font-mono text-xs uppercase tracking-wider text-graphite; }
+  .list-check li { @apply relative pl-6; }
+  .list-check li::before {
+    content: "";
+    @apply absolute left-0 top-[0.45em] h-3 w-3 rounded-sm border border-graphite;
+  }
+  .blueprint-grid {
+    background-color: #eef2ff;
+    background-image: linear-gradient(rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

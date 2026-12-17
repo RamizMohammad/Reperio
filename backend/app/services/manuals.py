@@ -107,9 +107,12 @@ def latest_revision(db: Session, manual: m.Manual) -> m.ManualRevision:
 
 
 def change_status(db: Session, manual: m.Manual, change: api.StatusChange) -> m.Manual:
-    if change.status not in STATUS_FLOW[manual.status]:
+    same = change.status == manual.status
+    if not same and change.status not in STATUS_FLOW[manual.status]:
         raise HTTPException(409, f"Cannot move a {manual.status} manual to {change.status}")
-    if change.status == "published":
+    # A review-status change on its own keeps the live revision as it is.
+    verification_only = same and change.verification is not None and change.revision_number is None
+    if change.status == "published" and not verification_only:
         if change.revision_number:
             rev = db.scalar(select(m.ManualRevision).where(m.ManualRevision.manual_id == manual.id,
                                                            m.ManualRevision.number == change.revision_number))

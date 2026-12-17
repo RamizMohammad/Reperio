@@ -3,15 +3,15 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Architecture, sitemap, design direction, data model (this folder) | done |
-| 2 | Design tokens, primitives, layout shell | |
-| 3 | Public frontend: home, explore, category, product, search | |
-| 4 | Backend: settings, models, migrations, auth, catalog/manual/search APIs | |
-| 5 | Content engine: ManualContent/DiagramSpec/FlowSpec schemas, revisions, seed loader, sample library | |
-| 6 | Manual viewer: overview, safety gates, step player, progress, completion | |
-| 7 | Diagram engine (SVG layers, zoom/pan, highlight, explode, sequences), 3D viewer, Lottie | |
-| 8 | Admin CMS: manual editor with live preview, catalog, media, flows, moderation | |
-| 9 | Auth UI, dashboard: saved, history, progress, collections, contributions | |
-| 10 | Tests, Docker Compose, nginx, env template, deployment docs | |
+| 2 | Design tokens, primitives, layout shell | done |
+| 3 | Public frontend: home, explore, category, product, search | done |
+| 4 | Backend: settings, models, migrations, auth, catalog/manual/search APIs | done |
+| 5 | Content engine: ManualContent/DiagramSpec/FlowSpec schemas, revisions, seed loader, sample library | done |
+| 6 | Manual viewer: overview, safety gates, step player, progress, completion | done |
+| 7 | Diagram engine (SVG layers, zoom/pan, highlight, explode, sequences), 3D viewer, Lottie | done |
+| 8 | Admin CMS: manual editor with live preview, catalog, media, flows, moderation | done |
+| 9 | Auth UI, dashboard: saved, history, progress, collections, contributions | done |
+| 10 | Tests, Docker Compose, nginx, env template, deployment docs | done; frontend not yet type-checked or built, Compose not yet run |
 
 ## Sample library (accurately scoped, sourced)
 

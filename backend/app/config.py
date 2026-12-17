@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +29,12 @@ class Settings(BaseSettings):
 
     seed_on_start: bool = False
     content_dir: str = "./content"
+
+    @model_validator(mode="after")
+    def _production_needs_a_real_secret(self):
+        if self.env == "production" and self.secret_key == "change-me-in-production":
+            raise ValueError("Set REPERIO_SECRET_KEY before running in production")
+        return self
 
 
 @lru_cache

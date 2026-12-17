@@ -1,0 +1,68 @@
+# Full stack: PostgreSQL, MinIO (S3-compatible media storage), FastAPI backend, nginx serving the frontend.
+# Copy .env.example to .env and change the secrets before starting: docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-reperio}
+      POSTGRES_USER: ${POSTGRES_USER:-reperio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reperio} -d ${POSTGRES_DB:-reperio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-reperio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      REPERIO_ENV: ${REPERIO_ENV:-production}
+      REPERIO_SECRET_KEY: ${REPERIO_SECRET_KEY:?set REPERIO_SECRET_KEY in .env}
+      REPERIO_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-reperio}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-reperio}
+      REPERIO_CORS_ORIGINS: ${REPERIO_CORS_ORIGINS:-["http://localhost:8080"]}
+      REPERIO_LOG_LEVEL: ${REPERIO_LOG_LEVEL:-INFO}
+      REPERIO_STORAGE_BACKEND: s3
+      REPERIO_S3_ENDPOINT_URL: http://minio:9000
+      REPERIO_S3_BUCKET: ${REPERIO_S3_BUCKET:-reperio-media}
+      REPERIO_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-reperio}
+      REPERIO_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      REPERIO_SEED_ON_START: ${REPERIO_SEED_ON_START:-true}
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  pgdata:
+  miniodata:

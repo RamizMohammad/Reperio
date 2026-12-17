@@ -13,6 +13,7 @@
 | `/m/:manual/complete` | Completion | Final checks, testing, expected condition, maintenance |
 | `/troubleshoot` | Troubleshooting index | Guided flows by problem |
 | `/troubleshoot/:flow` | Flow runner | Branching questions, possible causes, linked procedures |
+| `/problems/:slug` | Problem | A common problem with its manuals and troubleshooting flows |
 | `/search?q=` | Search | Grouped results: products, manuals, flows, components, problems |
 | `/safety` | Safety principles | Hazard classes, gates, when to call a professional |
 | `/about`, `/contribute` | About / Contribution guide | |

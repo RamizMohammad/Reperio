@@ -8,6 +8,17 @@ progress tracking and an admin CMS.
 - **Backend:** FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL
 - **Infra:** Docker Compose, nginx, MinIO (S3-compatible media storage)
 
+## Quick start
+
+```bash
+cp .env.example .env        # then change every secret
+docker compose up -d --build
+docker compose exec backend python -m app.cli create-user --email you@example.com --role admin
+```
+
+Open http://localhost:8080. API docs are at `/api/docs`. Development without Docker,
+configuration and backups are in [Setup and deployment](docs/deployment.md).
+
 ## Docs
 
 - [Architecture](docs/architecture.md)
@@ -15,3 +26,5 @@ progress tracking and an admin CMS.
 - [Design system](docs/design-system.md)
 - [Data model](docs/data-model.md)
 - [Implementation plan](docs/plan.md)
+- [API reference](docs/api.md)
+- [Setup and deployment](docs/deployment.md)
