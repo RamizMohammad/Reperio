@@ -16,14 +16,9 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       sourcemap: true,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            three: ["three", "@react-three/fiber", "@react-three/drei"],
-            lottie: ["lottie-react"],
-          },
-        },
-      },
+      // three.js and Lottie are only loaded when a manual shows a 3D model or animation
+      // (both viewers are lazy imports), so their large chunks never block first paint.
+      chunkSizeWarningLimit: 1200,
     },
   };
 });

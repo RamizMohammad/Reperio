@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { date, difficultyLabel, kindLabel, safetyLabel } from "@/lib/format";
 import type {
   Category, Contribution, ManualCard, ManualContent, ManualDetail, Media, Part, Problem, ProductDetail, ProductSummary,
-  RepairStep, RevisionMeta, Tool, Verification,
+  RevisionMeta, Tool, Verification,
 } from "@/lib/types";
 import { StepView } from "@/manual/StepView";
 import { Checks, Errors, Num, Repeater, Select, StringList, Text, slugify } from "./fields";
@@ -91,7 +91,6 @@ export default function ManualEditor() {
   const components = productDetail.data?.components ?? [];
 
   const set = <K extends keyof ManualContent>(k: K, v: ManualContent[K]) => { setContent((c) => ({ ...c, [k]: v })); setDirty(true); };
-  const setStep = (i: number, s: RepairStep) => set("steps", content.steps.map((x, j) => (j === i ? s : x)));
 
   const toolOpts = (tools.data ?? []).map((t) => ({ value: t.slug, label: t.name }));
   const partOpts = (parts.data ?? []).map((p) => ({ value: p.slug, label: p.name }));

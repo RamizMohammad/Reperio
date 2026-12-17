@@ -9,3 +9,4 @@ dist/
 .vite/
 media-data/
 .DS_Store
+*.tsbuildinfo

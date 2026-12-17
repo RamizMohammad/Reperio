@@ -11,7 +11,7 @@
 | 7 | Diagram engine (SVG layers, zoom/pan, highlight, explode, sequences), 3D viewer, Lottie | done |
 | 8 | Admin CMS: manual editor with live preview, catalog, media, flows, moderation | done |
 | 9 | Auth UI, dashboard: saved, history, progress, collections, contributions | done |
-| 10 | Tests, Docker Compose, nginx, env template, deployment docs | done; frontend not yet type-checked or built, Compose not yet run |
+| 10 | Tests, Docker Compose, nginx, env template, deployment docs | done; frontend type-checks and builds, Compose not yet run |
 
 ## Sample library (accurately scoped, sourced)
 
