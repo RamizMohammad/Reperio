@@ -1,0 +1,734 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: chain-wear
+kind: diagram
+title: Measuring chain wear
+alt: 'Side view of a bicycle chain over a ruler: rivet 0 at the zero mark and rivet 24 at 12 inches, with a wear indicator
+  above.'
+spec:
+  viewBox: 0 0 680 270
+  layers:
+  - id: chain
+    name: Chain
+  - id: ruler
+    name: Ruler
+  - id: checker
+    name: Wear indicator
+    visible: false
+  elements:
+  - id: plate-0
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 44
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-1
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 68
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-2
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 92
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-3
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 116
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-4
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 140
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-5
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 164
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-6
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 188
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-7
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 212
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-8
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 236
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-9
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 260
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-10
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 284
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-11
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 308
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-12
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 332
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-13
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 356
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-14
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 380
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-15
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 404
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-16
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 428
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-17
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 452
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-18
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 476
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-19
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 500
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-20
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 524
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-21
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 548
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: plate-22
+    layer: chain
+    shape: rect
+    role: part
+    attrs:
+      x: 572
+      y: 139
+      width: 32
+      height: 22
+      rx: 10
+    component: chain
+  - id: plate-23
+    layer: chain
+    shape: rect
+    role: body
+    attrs:
+      x: 596
+      y: 136
+      width: 32
+      height: 28
+      rx: 10
+    component: chain
+  - id: pin-0
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 48
+      cy: 150
+      r: 6
+    label: Rivet 0 (zero mark)
+    component: pins
+  - id: pin-1
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 72
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-2
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 96
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-3
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 120
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-4
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 144
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-5
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 168
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-6
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 192
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-7
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 216
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-8
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 240
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-9
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 264
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-10
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 288
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-11
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 312
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-12
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 336
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-13
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 360
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-14
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 384
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-15
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 408
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-16
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 432
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-17
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 456
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-18
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 480
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-19
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 504
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-20
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 528
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-21
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 552
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-22
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 576
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-23
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 600
+      cy: 150
+      r: 6
+    component: pins
+  - id: pin-24
+    layer: chain
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 624
+      cy: 150
+      r: 6
+    label: Rivet 24
+    component: pins
+  - id: ruler
+    layer: ruler
+    shape: rect
+    role: annotation
+    attrs:
+      x: 36
+      y: 210
+      width: 600
+      height: 40
+      rx: 2
+    label: Steel ruler (inches)
+  - id: ruler-ticks
+    layer: ruler
+    shape: path
+    role: detail
+    attrs:
+      d: M48.0 214 v14 M60.0 214 v5 M72.0 214 v9 M84.0 214 v5 M96.0 214 v14 M108.0 214 v5 M120.0 214 v9 M132.0 214 v5 M144.0
+        214 v14 M156.0 214 v5 M168.0 214 v9 M180.0 214 v5 M192.0 214 v14 M204.0 214 v5 M216.0 214 v9 M228.0 214 v5 M240.0
+        214 v14 M252.0 214 v5 M264.0 214 v9 M276.0 214 v5 M288.0 214 v14 M300.0 214 v5 M312.0 214 v9 M324.0 214 v5 M336.0
+        214 v14 M348.0 214 v5 M360.0 214 v9 M372.0 214 v5 M384.0 214 v14 M396.0 214 v5 M408.0 214 v9 M420.0 214 v5 M432.0
+        214 v14 M444.0 214 v5 M456.0 214 v9 M468.0 214 v5 M480.0 214 v14 M492.0 214 v5 M504.0 214 v9 M516.0 214 v5 M528.0
+        214 v14 M540.0 214 v5 M552.0 214 v9 M564.0 214 v5 M576.0 214 v14 M588.0 214 v5 M600.0 214 v9 M612.0 214 v5 M624.0
+        214 v14
+  - id: inch-0
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 44
+      y: 244
+      text: '0'
+  - id: inch-1
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 92
+      y: 244
+      text: '1'
+  - id: inch-2
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 140
+      y: 244
+      text: '2'
+  - id: inch-3
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 188
+      y: 244
+      text: '3'
+  - id: inch-4
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 236
+      y: 244
+      text: '4'
+  - id: inch-5
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 284
+      y: 244
+      text: '5'
+  - id: inch-6
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 332
+      y: 244
+      text: '6'
+  - id: inch-7
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 380
+      y: 244
+      text: '7'
+  - id: inch-8
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 428
+      y: 244
+      text: '8'
+  - id: inch-9
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 476
+      y: 244
+      text: '9'
+  - id: inch-10
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 524
+      y: 244
+      text: '10'
+  - id: inch-11
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 572
+      y: 244
+      text: '11'
+  - id: inch-12
+    layer: ruler
+    shape: text
+    role: annotation
+    attrs:
+      x: 620
+      y: 244
+      text: '12'
+  - id: checker
+    layer: checker
+    shape: path
+    role: annotation
+    attrs:
+      d: M196 96 L420 96 L420 106 L412 106 L412 132 L404 132 L404 106 L212 106 L212 132 L204 132 L204 106 L196 106 Z
+    label: Chain wear indicator
+  callouts:
+  - target: pin-24
+    x: 650
+    y: 40
+    text: Should sit on 12 in
+  - target: pin-0
+    x: 40
+    y: 40
+    text: Start at 0
+  views:
+  - id: ruler
+    label: Ruler method
+    layers:
+    - chain
+    - ruler
+  - id: checker
+    label: Wear indicator
+    layers:
+    - chain
+    - checker
+  sequences:
+  - id: ruler-method
+    title: Ruler method
+    frames:
+    - duration: 1.4
+      caption: Line one rivet up exactly on the zero mark.
+      highlight:
+      - pin-0
+    - duration: 2.0
+      caption: Count 24 more rivets along the chain.
+      highlight:
+      - pin-1
+      - pin-2
+      - pin-3
+      - pin-4
+      - pin-5
+      - pin-6
+      - pin-7
+      - pin-8
+      - pin-9
+      - pin-10
+      - pin-11
+      - pin-12
+      - pin-13
+      - pin-14
+      - pin-15
+      - pin-16
+      - pin-17
+      - pin-18
+      - pin-19
+      - pin-20
+      - pin-21
+      - pin-22
+      - pin-23
+      - pin-24
+    - duration: 1.8
+      caption: 'Rivet 24 should sit on 12 in. More than 1/16 in past it: replace the chain.'
+      highlight:
+      - pin-24
+      - inch-12
+  - id: checker-method
+    title: Wear indicator method
+    frames:
+    - duration: 1.2
+      caption: Hook the 0.5 end on a link with inner plates.
+      show:
+      - checker
+      highlight:
+      - checker
+      transforms:
+        checker:
+          dy: -30
+    - duration: 1.6
+      caption: Try to drop the other end in. If it does not drop in, wear is below 0.5%.
+      show:
+      - checker
+      highlight:
+      - checker
+      - pin-7
+      - pin-16
+      transforms:
+        checker:
+          dy: 0
+    - duration: 1.6
+      caption: If it drops fully in, flip the tool and check the 0.75% side.
+      show:
+      - checker
+      highlight:
+      - checker
+      transforms:
+        checker:
+          dy: 22

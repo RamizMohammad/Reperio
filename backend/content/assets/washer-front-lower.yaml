@@ -1,0 +1,291 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: washer-front-lower
+kind: diagram
+title: 'Front-load washer: maintenance flap and drain pump'
+alt: Washing machine front with the maintenance flap at lower right, the small drain hose and the drain pump cap behind it.
+spec:
+  viewBox: 0 0 640 490
+  layers:
+  - id: appliance
+    name: Appliance
+  - id: flap
+    name: Maintenance flap
+  - id: pump
+    name: Drain pump
+  - id: drain
+    name: Drain hose
+  - id: water
+    name: Container and water
+    visible: false
+  elements:
+  - id: cabinet
+    layer: appliance
+    shape: rect
+    role: body
+    attrs:
+      x: 120
+      y: 20
+      width: 400
+      height: 400
+      rx: 10
+    label: Washing machine front
+    component: cabinet
+  - id: drawer
+    layer: appliance
+    shape: rect
+    role: part
+    attrs:
+      x: 140
+      y: 36
+      width: 130
+      height: 36
+      rx: 3
+    label: Detergent drawer
+    component: detergent-drawer
+  - id: door
+    layer: appliance
+    shape: circle
+    role: body
+    attrs:
+      cx: 320
+      cy: 190
+      r: 112
+    label: Door
+    component: door
+  - id: door-glass
+    layer: appliance
+    shape: circle
+    role: detail
+    attrs:
+      cx: 320
+      cy: 190
+      r: 80
+    component: door
+  - id: flap
+    layer: flap
+    shape: rect
+    role: part
+    attrs:
+      x: 372
+      y: 338
+      width: 128
+      height: 66
+      rx: 4
+    label: Maintenance flap
+    component: maintenance-flap
+    explode:
+      dx: 0
+      dy: 60
+  - id: pump-cap
+    layer: pump
+    shape: circle
+    role: part
+    attrs:
+      cx: 452
+      cy: 370
+      r: 24
+    label: Drain pump cap
+    component: pump-cap
+  - id: pump-handle
+    layer: pump
+    shape: rect
+    role: detail
+    attrs:
+      x: 446
+      y: 348
+      width: 12
+      height: 44
+      rx: 3
+    component: pump-cap
+  - id: drain-hose
+    layer: drain
+    shape: path
+    role: part
+    attrs:
+      d: M404 356 C 398 380, 392 400, 392 420
+    label: Small drain hose
+    component: drain-hose
+  - id: hose-cap
+    layer: drain
+    shape: rect
+    role: fastener
+    attrs:
+      x: 385
+      y: 418
+      width: 14
+      height: 10
+      rx: 2
+    label: Sealing cap
+    component: sealing-cap
+  - id: container
+    layer: water
+    shape: path
+    role: annotation
+    attrs:
+      d: M330 446 L346 470 L470 470 L486 446
+    label: Shallow container
+  - id: stream
+    layer: water
+    shape: path
+    role: fluid
+    attrs:
+      d: M392 430 L392 462
+    label: Water (may be hot)
+  - id: floor
+    layer: appliance
+    shape: line
+    role: detail
+    attrs:
+      x1: 60
+      y1: 472
+      x2: 580
+      y2: 472
+  callouts:
+  - target: flap
+    x: 600
+    y: 300
+    text: Lower front
+  - target: pump-cap
+    x: 600
+    y: 400
+    text: Refit with handle vertical
+  views:
+  - id: front
+    label: Flap closed
+    layers:
+    - appliance
+    - flap
+  - id: service
+    label: Flap removed
+    layers:
+    - appliance
+    - pump
+    - drain
+  sequences:
+  - id: open-flap
+    title: Open the maintenance flap
+    frames:
+    - duration: 1.2
+      caption: The maintenance flap is at the lower front.
+      highlight:
+      - flap
+      hidden:
+      - drain-hose
+      - hose-cap
+      - pump-cap
+      - pump-handle
+    - duration: 1.6
+      caption: Open the flap and remove it.
+      highlight:
+      - flap
+      show:
+      - drain-hose
+      - hose-cap
+      - pump-cap
+      - pump-handle
+      transforms:
+        flap:
+          dy: 70
+          opacity: 0
+  - id: drain
+    title: Drain through the small hose
+    frames:
+    - duration: 1.4
+      caption: Place a shallow container under the opening.
+      show:
+      - container
+      highlight:
+      - container
+      hidden:
+      - flap
+    - duration: 1.6
+      caption: Pull the hose from its holder and remove the sealing cap.
+      show:
+      - container
+      highlight:
+      - hose-cap
+      hidden:
+      - flap
+      transforms:
+        hose-cap:
+          dx: -36
+          dy: 8
+          opacity: 0.4
+    - duration: 2.0
+      caption: Let the water run out. It can be hot.
+      show:
+      - container
+      - stream
+      highlight:
+      - stream
+      hidden:
+      - flap
+      transforms:
+        hose-cap:
+          dx: -36
+          dy: 8
+          opacity: 0.4
+    - duration: 1.4
+      caption: Press the sealing cap firmly back on and clip the hose in.
+      show:
+      - container
+      highlight:
+      - hose-cap
+      hidden:
+      - flap
+  - id: pump-cap
+    title: Open, clean and refit the pump cap
+    frames:
+    - duration: 1.2
+      caption: 'Towel underneath: residual water will run out.'
+      highlight: &id001
+      - pump-cap
+      - pump-handle
+      hidden:
+      - flap
+    - duration: 1.8
+      caption: Unscrew the pump cap carefully.
+      highlight: *id001
+      hidden:
+      - flap
+      transforms:
+        pump-cap:
+          rotate: -90
+          ox: 452
+          oy: 370
+        pump-handle:
+          rotate: -90
+          ox: 452
+          oy: 370
+    - duration: 1.6
+      caption: Clean the cap, its thread and the pump housing. Check the impeller turns.
+      highlight: *id001
+      hidden:
+      - flap
+      transforms:
+        pump-cap:
+          rotate: -90
+          dx: 80
+          opacity: 0.35
+          ox: 452
+          oy: 370
+        pump-handle:
+          rotate: -90
+          dx: 80
+          opacity: 0.35
+          ox: 452
+          oy: 370
+    - duration: 1.6
+      caption: Screw the cap back in. The handle must end vertical.
+      highlight: *id001
+      hidden:
+      - flap
+      transforms:
+        pump-cap:
+          rotate: 0
+          ox: 452
+          oy: 370
+        pump-handle:
+          rotate: 0
+          ox: 452
+          oy: 370

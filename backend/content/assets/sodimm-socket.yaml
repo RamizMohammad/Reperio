@@ -1,0 +1,327 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: sodimm-socket
+kind: diagram
+title: SO-DIMM socket, side view
+alt: Side view of a memory module seated in its socket with a retaining latch at the far end.
+spec:
+  viewBox: 0 0 640 300
+  layers:
+  - id: board
+    name: Board
+  - id: socket
+    name: Socket and latch
+  - id: module
+    name: Module
+  - id: notes
+    name: Notes
+  elements:
+  - id: board
+    layer: board
+    shape: rect
+    role: body
+    attrs:
+      x: 40
+      y: 250
+      width: 560
+      height: 22
+    label: System board
+    component: system-board
+  - id: socket
+    layer: socket
+    shape: rect
+    role: part
+    attrs:
+      x: 150
+      y: 214
+      width: 70
+      height: 36
+      rx: 4
+    label: SO-DIMM socket
+    component: memory-slot
+  - id: latch
+    layer: socket
+    shape: path
+    role: fastener
+    attrs:
+      d: M470 250 L470 196 L486 196 L486 206 L478 206 L478 250 Z
+    label: Retaining latch
+    component: memory-latches
+  - id: module
+    layer: module
+    shape: rect
+    role: part
+    attrs:
+      x: 176
+      y: 206
+      width: 304
+      height: 12
+      rx: 2
+    label: SO-DIMM module
+    component: so-dimm
+  - id: chip-1
+    layer: module
+    shape: rect
+    role: detail
+    attrs:
+      x: 236
+      y: 198
+      width: 50
+      height: 8
+    component: so-dimm
+  - id: chip-2
+    layer: module
+    shape: rect
+    role: detail
+    attrs:
+      x: 306
+      y: 198
+      width: 50
+      height: 8
+    component: so-dimm
+  - id: chip-3
+    layer: module
+    shape: rect
+    role: detail
+    attrs:
+      x: 376
+      y: 198
+      width: 50
+      height: 8
+    component: so-dimm
+  - id: contacts
+    layer: module
+    shape: rect
+    role: detail
+    attrs:
+      x: 176
+      y: 206
+      width: 18
+      height: 12
+    label: Gold contacts
+    component: so-dimm
+  - id: angle-note
+    layer: notes
+    shape: text
+    role: annotation
+    attrs:
+      x: 40
+      y: 40
+      text: Insert and remove at the angle given in your model's maintenance manual
+  callouts:
+  - target: latch
+    x: 600
+    y: 150
+    text: Latch on each side
+  - target: contacts
+    x: 90
+    y: 150
+    text: Notch must line up with the socket key
+  sequences:
+  - id: release
+    title: Release and remove a module
+    frames:
+    - duration: 1.2
+      caption: The latches hold the far edge of the module down.
+      highlight:
+      - latch
+    - duration: 1.4
+      caption: Spread both latches outward at the same time.
+      highlight:
+      - latch
+      transforms:
+        latch:
+          rotate: 18
+          ox: 478
+          oy: 250
+    - duration: 1.4
+      caption: The module springs up to an angle.
+      highlight:
+      - module
+      transforms:
+        latch:
+          rotate: 18
+          ox: 478
+          oy: 250
+        module:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-1:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-2:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-3:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        contacts:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+    - duration: 1.6
+      caption: Slide it out of the socket at that angle.
+      highlight:
+      - module
+      transforms:
+        latch:
+          rotate: 18
+          ox: 478
+          oy: 250
+        module:
+          rotate: -22
+          dx: -90
+          opacity: 0.35
+          ox: 184
+          oy: 212
+        chip-1:
+          rotate: -22
+          dx: -90
+          opacity: 0.35
+          ox: 184
+          oy: 212
+        chip-2:
+          rotate: -22
+          dx: -90
+          opacity: 0.35
+          ox: 184
+          oy: 212
+        chip-3:
+          rotate: -22
+          dx: -90
+          opacity: 0.35
+          ox: 184
+          oy: 212
+        contacts:
+          rotate: -22
+          dx: -90
+          opacity: 0.35
+          ox: 184
+          oy: 212
+  - id: install
+    title: Install a module
+    frames:
+    - duration: 1.2
+      caption: Hold the module at an angle with the notch aligned to the socket key.
+      highlight:
+      - contacts
+      transforms:
+        module:
+          rotate: -22
+          dx: -90
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-1:
+          rotate: -22
+          dx: -90
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-2:
+          rotate: -22
+          dx: -90
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-3:
+          rotate: -22
+          dx: -90
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        contacts:
+          rotate: -22
+          dx: -90
+          opacity: 1.0
+          ox: 184
+          oy: 212
+    - duration: 1.6
+      caption: Push the contacts fully into the socket at that angle.
+      highlight:
+      - socket
+      - contacts
+      transforms:
+        module:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-1:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-2:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-3:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        contacts:
+          rotate: -22
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+    - duration: 1.6
+      caption: Press the module down until both latches snap over it.
+      highlight:
+      - latch
+      - module
+      transforms:
+        module:
+          rotate: 0
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-1:
+          rotate: 0
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-2:
+          rotate: 0
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        chip-3:
+          rotate: 0
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        contacts:
+          rotate: 0
+          dx: 0
+          opacity: 1.0
+          ox: 184
+          oy: 212
+        latch:
+          rotate: 0
+          ox: 478
+          oy: 250

@@ -1,0 +1,71 @@
+slug: washer-not-draining
+title: Washing machine not draining
+summary: Find out why water stays in a front-load washer and what to check first.
+problem: washer-not-draining
+category: laundry
+spec:
+  start: programme
+  nodes:
+    programme:
+      type: question
+      text: Has the programme actually finished, or has it stopped part way with water in the drum?
+      help: Some programmes pause with water in the drum on purpose, for example a rinse hold option.
+      answers:
+        - {label: "Finished, but water is left", next: hose}
+        - {label: "Stopped or showing a fault", next: hose}
+        - {label: "It is paused on a rinse hold option", next: rinse-hold}
+    hose:
+      type: question
+      text: Is the outlet hose behind the machine kinked, squashed or pushed too far into the waste pipe?
+      answers:
+        - {label: "Yes, it looks kinked or squashed", next: fix-hose}
+        - {label: "No, or I cannot reach it", next: pump-sound}
+    pump-sound:
+      type: question
+      text: When the machine tries to drain, do you hear the pump running?
+      help: The pump makes a steady hum or whirr from the lower front.
+      answers:
+        - {label: "Hum but no water moves", next: pump-blocked}
+        - {label: "Rattling or grinding", next: pump-object}
+        - {label: "No sound at all", next: pump-no-power}
+    rinse-hold:
+      type: outcome
+      title: The machine is waiting on a rinse hold
+      likelihood: likely
+      explanation: With rinse hold selected, the machine leaves the final rinse water in the drum until you start draining or spinning.
+      next_steps:
+        - Select a Drain or Spin programme to finish.
+    fix-hose:
+      type: outcome
+      title: Restricted outlet hose
+      likelihood: likely
+      explanation: A kinked or squashed outlet hose stops water leaving even when the pump works.
+      next_steps:
+        - Switch off and unplug the machine before moving it.
+        - Straighten the hose and run the Drain programme.
+    pump-blocked:
+      type: outcome
+      title: Drain pump blocked by lint or debris
+      likelihood: likely
+      explanation: The pump runs but cannot move water, which usually means something is blocking its inlet or impeller.
+      manuals: [bosch-washer-clean-drain-pump]
+      next_steps:
+        - Drain the water and clean the pump as shown in the linked procedure.
+    pump-object:
+      type: outcome
+      title: Foreign object in the drain pump
+      likelihood: likely
+      explanation: Coins, buttons or clips in the pump housing make a rattling or grinding sound.
+      manuals: [bosch-washer-clean-drain-pump]
+      next_steps:
+        - Clean the pump and remove the object before running another programme.
+    pump-no-power:
+      type: outcome
+      title: Pump not receiving power or pump failed
+      likelihood: possible
+      explanation: Silence when the machine should be draining can mean a jammed or failed pump, or an electrical fault.
+      manuals: [bosch-washer-clean-drain-pump]
+      next_steps:
+        - Clean the pump first, since a jammed impeller can stop it running.
+        - If it is still silent, have the machine inspected.
+      professional: true

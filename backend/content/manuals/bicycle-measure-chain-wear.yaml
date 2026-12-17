@@ -1,0 +1,107 @@
+slug: bicycle-measure-chain-wear
+product: bicycle-derailleur-drivetrain
+category: bicycles
+problems: [chain-skipping]
+featured: true
+verification: unreviewed
+change_note: Initial publication from Park Tool chain wear guidance
+content:
+  title: Measure bicycle chain wear
+  summary: >-
+    Check a chain for elongation with a wear indicator or a 12-inch ruler and decide whether it
+    needs replacing before it wears out the cassette and chainrings.
+  kind: inspection
+  problem_description: >-
+    The chain skips under pressure, shifting has become noisy, or the chain has covered many
+    kilometres since it was fitted. As pins and rollers wear, the effective pitch of the chain
+    lengthens. A worn chain wears the sprockets to match, so measuring early saves money.
+  objective: Decide, from a measurement, whether the chain is still usable.
+  difficulty: beginner
+  estimated_minutes: {min: 5, max: 15}
+  skill_level: No prior experience needed
+  safety_level: low
+  scope:
+    covers:
+      - Derailleur chains, single-speed chains
+      - Wear indicator and ruler methods
+    excludes:
+      - Fitting a new chain
+      - Measuring cassette or chainring wear
+  safety:
+    warnings:
+      - Keep fingers away from the chainring teeth if you turn the cranks.
+  tools:
+    - {tool: rag, purpose: Wipe the chain so the measurement is accurate}
+    - {tool: chain-wear-indicator, purpose: Quick go/no-go check, alternatives: [12-inch steel ruler]}
+    - {tool: steel-ruler, purpose: Measure 24 links precisely, notes: Must read in sixteenths of an inch}
+  parts:
+    - {part: bicycle-chain, quantity: 1, notes: "Only if the measurement shows the chain is worn. Match the speed count of your drivetrain."}
+  prerequisites:
+    - Know how many rear sprockets your bike has, since the replacement limit depends on it.
+    - Shifting should be adjusted correctly, so skipping is not caused by the derailleur.
+  steps:
+    - title: Clean and tension the chain
+      objective: Make sure dirt and slack do not distort the reading.
+      description: >-
+        Wipe the chain with a rag. Shift into the big chainring so the top run of the chain is
+        held under light tension between the chainring and the cassette.
+      highlighted_components: [chain]
+      tools: [rag]
+      expected_result: A clean, straight run of chain to measure.
+      verification: The top run of the chain has no sag.
+    - title: Measure with a wear indicator
+      objective: Get a quick pass or fail.
+      description: >-
+        Hook the end of the indicator marked 0.5 into a link, then try to drop the other end into
+        the chain. If it does not drop in, wear is below 0.5%. If it drops fully in, turn the tool
+        round and repeat with the 0.75 side.
+      details: >-
+        Indicators differ between brands. Follow the markings on yours. Park Tool's CC-3.2 and CC-4.2
+        have 0.5% and 0.75% sides.
+      visual: {asset: chain-wear, view: checker, sequence: checker-method, caption: "Hook one end, try to drop the other in."}
+      highlighted_components: [chain, rollers]
+      tools: [chain-wear-indicator]
+      expected_result: You know whether wear is below 0.5%, between 0.5% and 0.75%, or above 0.75%.
+      verification: Repeat the check at two other places on the chain and get the same result.
+    - title: Or measure with a ruler
+      objective: Measure without a dedicated tool.
+      description: >-
+        Lay the ruler along the top run of the chain. Line the zero mark exactly up with the centre
+        of one rivet. Count 24 rivets along. On a new chain, rivet 24 sits exactly on the 12-inch
+        mark. If it is more than 1/16 inch past 12 inches, the chain needs replacing.
+      visual: {asset: chain-wear, view: ruler, sequence: ruler-method, caption: "24 rivets should span exactly 12 inches."}
+      highlighted_components: [pins]
+      tools: [steel-ruler]
+      expected_result: A reading of how far past 12 inches rivet 24 sits.
+      verification: Re-zero and measure a second time; the readings agree.
+    - title: Decide whether to replace the chain
+      objective: Apply the correct limit for your drivetrain.
+      description: >-
+        Replace the chain at 0.5% wear for 11-speed or more, at 0.75% for 10-speed or fewer, and at
+        1.0% for single-speed. With a ruler, more than 1/16 inch over 12 inches means replace.
+      highlighted_components: [chain, cassette, chainring]
+      expected_result: A clear keep or replace decision.
+      verification: The reading is compared with the limit for your number of rear sprockets.
+      troubleshooting:
+        - If a new chain skips on the old cassette, the cassette is also worn and needs replacing.
+  completion:
+    final_checks:
+      - Reading taken at more than one place along the chain
+      - Limit matched to the number of rear sprockets
+    testing_procedure:
+      - If the chain was within limits and still skips, check the shifting adjustment.
+    expected_condition: You know whether the chain stays in service.
+    maintenance:
+      - Measure the chain regularly, more often if you ride in wet or dirty conditions.
+      - Clean and lubricate the chain to slow wear.
+  specifications:
+    - {label: "Ruler method", value: "24 rivets = 12 inches; over 1/16 inch more means replace", verification: sourced, source: "Park Tool, When to replace a worn chain"}
+    - {label: "Limit, 11-speed and above", value: "0.5%", verification: sourced, source: "Park Tool, When to replace a worn chain"}
+    - {label: "Limit, 10-speed and below", value: "0.75%", verification: sourced, source: "Park Tool, When to replace a worn chain"}
+    - {label: "Limit, single-speed", value: "1.0%", verification: sourced, source: "Park Tool, When to replace a worn chain"}
+  references:
+    - title: When to replace a worn chain
+      publisher: Park Tool
+      url: https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-worn-chain
+      accessed: "2026-12-17"
+      note: Ruler method and wear limits by drivetrain; CC-4.2, CC-3.2 and CC-2 checkers.

@@ -1,0 +1,60 @@
+- slug: device-wont-power-on
+  title: Device not powering on
+  icon: power
+  category: electronics
+  description: Nothing happens when you press the power button or the device stops responding.
+  symptoms: [no power, dead, wont turn on, not working, unresponsive, no lights]
+- slug: battery-leakage
+  title: Battery leakage and corrosion
+  icon: battery-warning
+  category: remotes-small-devices
+  description: White or crusty residue around battery contacts, usually from leaking alkaline cells.
+  symptoms: [white crust, corroded contacts, battery leaked, remote not working, fuzzy residue]
+- slug: laptop-wont-turn-on
+  title: Laptop does not turn on
+  icon: laptop
+  category: laptops
+  description: No charging light, no fan, no picture, or the laptop powers on but the screen stays black.
+  symptoms: [black screen, no charging light, no fan, beeps, laptop dead]
+- slug: laptop-low-memory
+  title: Laptop runs out of memory
+  icon: memory-stick
+  category: laptops
+  description: Heavy swapping, slow multitasking, or a failed memory module reported by diagnostics.
+  symptoms: [slow, out of memory, ram upgrade, memory error, blue screen memory]
+- slug: washer-not-draining
+  title: Washing machine not draining
+  icon: washing-machine
+  category: laundry
+  description: Water stays in the drum, the cycle stops, or laundry comes out very wet.
+  symptoms: [water in drum, wont drain, not spinning, pump humming, wet laundry, leakage]
+- slug: chain-skipping
+  title: Bicycle chain skipping or noisy
+  icon: bike
+  category: bicycles
+  description: The chain slips under load, shifts poorly or makes grinding noises.
+  symptoms: [chain slips, skipping, grinding noise, strange noises, poor shifting, mechanical failure]
+- slug: low-tyre-pressure
+  title: Low tyre pressure warning
+  icon: gauge
+  category: tyres-wheels
+  description: The TPMS light is on, a tyre looks soft, or handling feels vague.
+  symptoms: [tpms light, tire pressure warning, flat tyre, soft tire, uneven wear]
+- slug: overheating
+  title: Overheating
+  icon: thermometer
+  category: electronics
+  description: Device gets hot, fans run constantly, or it shuts down under load.
+  symptoms: [hot, fan loud, thermal shutdown, overheating]
+- slug: strange-noises
+  title: Strange noises
+  icon: audio-waveform
+  category: mechanical-systems
+  description: Clicking, grinding, squealing or knocking that was not there before.
+  symptoms: [noise, clicking, grinding, squealing, knocking]
+- slug: electrical-fault
+  title: Electrical faults
+  icon: zap
+  category: electrical
+  description: Tripping breakers, burning smell, flickering or intermittent power.
+  symptoms: [breaker trips, burning smell, sparks, flicker, electrical fault]

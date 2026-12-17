@@ -1,0 +1,110 @@
+slug: laptop-wont-turn-on
+title: Laptop does not turn on
+summary: Narrow down why a laptop shows no sign of life or starts with a black screen.
+problem: laptop-wont-turn-on
+category: laptops
+spec:
+  start: adapter
+  nodes:
+    adapter:
+      type: question
+      text: Is the AC adapter plugged into a working wall socket and into the laptop?
+      help: Try a socket you know works, such as one powering a lamp.
+      answers:
+        - {label: "Yes", next: charge-light}
+        - {label: "No, or not sure", next: connect-adapter}
+    connect-adapter:
+      type: question
+      text: Connect the adapter firmly to a working socket. Does the laptop turn on now?
+      answers:
+        - {label: "Yes", next: was-flat-battery}
+        - {label: "No", next: charge-light}
+    charge-light:
+      type: question
+      text: With the adapter connected, does a charging or power indicator light up on the laptop?
+      help: Look near the power connector and on the front or side edge.
+      answers:
+        - {label: "Yes", next: power-button}
+        - {label: "No light at all", next: no-power-in}
+    power-button:
+      type: question
+      text: When you press the power button, do you hear the fan, feel vibration, or see a keyboard light?
+      answers:
+        - {label: "Yes, something happens", next: beeps}
+        - {label: "Nothing happens", next: button-or-board}
+    beeps:
+      type: question
+      text: Does the laptop beep, or flash a light in a pattern, when it starts?
+      answers:
+        - {label: "Yes", next: memory-fault}
+        - {label: "No", next: display}
+    display:
+      type: question
+      text: Is the screen completely black, or can you see a very faint image when you shine a torch at it?
+      answers:
+        - {label: "Completely black", next: external-display}
+        - {label: "Faint image visible", next: backlight}
+    external-display:
+      type: question
+      text: Connect an external monitor and press the display-switch key. Does a picture appear there?
+      answers:
+        - {label: "Yes", next: internal-display}
+        - {label: "No", next: memory-fault}
+    was-flat-battery:
+      type: outcome
+      title: The battery was flat or the adapter was not connected
+      likelihood: likely
+      explanation: The laptop runs normally with external power, so it was probably not receiving power before.
+      next_steps:
+        - Let it charge with the laptop on for at least an hour.
+        - If it dies again soon after unplugging, the battery may be worn.
+    no-power-in:
+      type: outcome
+      title: No power is reaching the laptop
+      likelihood: possible
+      explanation: >-
+        With no indicator at all, the cause may be the adapter, its cable, the power connector on the
+        laptop, or a board fault. Some laptops also show no light when a built-in battery has been
+        disabled for servicing and no adapter is connected.
+      next_steps:
+        - Try a compatible adapter you know works.
+        - Check the adapter cable and connector for damage.
+        - Remove the removable battery, if there is one, and try with the adapter alone.
+      professional: true
+    button-or-board:
+      type: outcome
+      title: Power button or system board fault
+      likelihood: possible
+      explanation: The laptop receives power but does not respond to the button. The button, its cable or the system board may be at fault.
+      next_steps:
+        - Disconnect the adapter, remove any removable battery, hold the power button for 15 seconds, then reconnect and try again.
+      professional: true
+    memory-fault:
+      type: outcome
+      title: Memory may not be seated or may be faulty
+      likelihood: possible
+      explanation: >-
+        Start-up beeps or a dark screen with signs of life can be caused by memory that is loose,
+        incompatible or faulty, especially after a recent upgrade.
+      manuals: [thinkpad-t480-replace-memory]
+      next_steps:
+        - Look up what the beep or light pattern means in your laptop's maintenance manual.
+        - Reseat the memory modules, then try one module at a time.
+    backlight:
+      type: outcome
+      title: Screen backlight problem
+      likelihood: likely
+      explanation: A faint image means the panel is working but its backlight is not. This can be a brightness setting, the backlight circuit or the panel.
+      next_steps:
+        - Press the brightness-up key several times.
+        - If the image stays faint, have the display assembly inspected.
+      professional: true
+    internal-display:
+      type: outcome
+      title: Internal display or its cable
+      likelihood: likely
+      explanation: The laptop works with an external monitor, so the problem is the internal panel, its cable or a display setting.
+      next_steps:
+        - Use the display-switch key to return to the internal screen.
+        - If the internal screen stays black, have the panel and its cable inspected.
+      professional: true

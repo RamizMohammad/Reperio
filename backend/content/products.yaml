@@ -1,0 +1,120 @@
+- slug: ir-remote-control-aa
+  name: Infrared remote control (AA/AAA powered)
+  manufacturer: generic
+  category: remotes-small-devices
+  family: Battery-powered handheld devices
+  diagram: remote-battery-compartment
+  aliases: [tv remote, remote control, clicker]
+  overview: >-
+    A typical TV or set-top-box remote runs on two alkaline AA or AAA cells held between a spring
+    (negative) contact and a flat (positive) contact. When old cells leak, potassium hydroxide
+    residue corrodes those contacts and the remote stops working even with fresh batteries.
+  specifications:
+    - {label: "Power source", value: "2 × alkaline AA or AAA cells (check the marking in the compartment)", verification: "sourced", source: "Battery compartment marking"}
+    - {label: "Residue from alkaline leakage", value: "Potassium hydroxide (alkaline, caustic)", verification: "sourced", source: "Energizer, How to clean up battery leakage"}
+  components:
+    - {id: "housing", name: "Housing", description: "Plastic case holding the circuit board and keypad."}
+    - {id: "battery-cover", name: "Battery cover", description: "Sliding or clip-on cover over the compartment."}
+    - {id: "battery-compartment", name: "Battery compartment", description: "Moulded cradle that holds the cells in a fixed orientation."}
+    - {id: "spring-contact", name: "Spring contact (−)", description: "Coil spring that presses on the flat negative end of a cell."}
+    - {id: "flat-contact", name: "Flat contact (+)", description: "Flat plate touching the raised positive terminal."}
+    - {id: "batteries", name: "Cells", description: "Alkaline cells. Leaking cells must be replaced, not cleaned and reused."}
+    - {id: "corrosion", name: "Leak residue", description: "White or blue-green crust from leaked electrolyte. Caustic."}
+- slug: lenovo-thinkpad-t480
+  name: ThinkPad T480
+  manufacturer: lenovo
+  category: laptops
+  model_number: T480
+  family: ThinkPad T series (2018)
+  diagram: t480-underside
+  aliases: [thinkpad t480, lenovo t480, t-480]
+  overview: >-
+    A 14-inch business laptop with a removable rear battery, a built-in battery, a base cover held
+    by captive screws, and two DDR4 SO-DIMM memory sockets. Memory is a customer-replaceable part.
+  specifications:
+    - {label: "Memory sockets", value: "2 × DDR4 SO-DIMM", verification: "sourced", source: "iFixit guide 139943"}
+    - {label: "Base cover fasteners", value: "6 captive screws (Phillips #1)", verification: "sourced", source: "iFixit guide 139943"}
+    - {label: "Batteries", value: "One removable rear battery and one built-in battery", verification: "sourced", source: "iFixit guide 139943"}
+    - {label: "Maximum supported memory", value: "See Lenovo PSREF for your machine type", verification: "requires_verification"}
+    - {label: "Memory speed", value: "See Lenovo PSREF for your machine type", verification: "requires_verification"}
+    - {label: "Machine types", value: "See the label on the bottom of the computer", verification: "requires_verification"}
+  components:
+    - {id: "base-cover", name: "Base cover assembly", description: "Bottom panel held by six captive screws and perimeter clips."}
+    - {id: "captive-screws", name: "Captive screws", description: "Stay attached to the base cover when loosened."}
+    - {id: "removable-battery", name: "Removable battery", description: "Rear battery released by two slide locks."}
+    - {id: "battery-locks", name: "Battery locks", description: "Two slide locks that hold the removable battery."}
+    - {id: "internal-battery", name: "Built-in battery", description: "Internal battery under the base cover. Must be disabled or disconnected before servicing."}
+    - {id: "memory-slot", name: "Memory sockets", description: "Two stacked SO-DIMM sockets. The upper one sits under a black insulating sheet."}
+    - {id: "memory-latches", name: "Memory retaining latches", description: "Metal arms on each side of the socket that lock the module down."}
+    - {id: "so-dimm", name: "SO-DIMM module", description: "DDR4 memory module."}
+    - {id: "chassis", name: "Bottom case", description: "Main chassis that the system board is mounted in."}
+    - {id: "system-board", name: "System board", description: "Main board carrying the sockets."}
+- slug: bosch-wau28ps9sn
+  name: Bosch front-load washing machine WAU28PS9SN
+  manufacturer: bosch
+  category: laundry
+  model_number: WAU28PS9SN
+  family: Bosch front-loading washing machines
+  diagram: washer-front-lower
+  aliases: [bosch washer, bosch washing machine, wau28ps9]
+  overview: >-
+    A front-loading washing machine with a drain pump behind a maintenance flap at the lower front.
+    The pump can be drained through a small drain hose and opened for cleaning without tools.
+  specifications:
+    - {label: "Drain pump access", value: "Maintenance flap at the lower front", verification: "sourced", source: "Bosch instruction manual 9001539473 (B)"}
+    - {label: "Draining method", value: "Small drain hose with sealing cap behind the flap", verification: "sourced", source: "Bosch instruction manual 9001539473 (B)"}
+    - {label: "Pump cap position when refitted", value: "Handle vertical", verification: "sourced", source: "Bosch instruction manual 9001539473 (B)"}
+    - {label: "Rated capacity", value: "See the rating plate on the appliance", verification: "requires_verification"}
+  components:
+    - {id: "cabinet", name: "Cabinet", description: "Front panel and housing."}
+    - {id: "door", name: "Door", description: "Locked while water is in the drum."}
+    - {id: "detergent-drawer", name: "Detergent drawer", description: "Includes the manual dosing compartment used after pump cleaning."}
+    - {id: "maintenance-flap", name: "Maintenance flap", description: "Cover over the drain pump, lower front."}
+    - {id: "drain-hose", name: "Small drain hose", description: "Clipped in a holder behind the flap; used to empty the pump."}
+    - {id: "sealing-cap", name: "Sealing cap", description: "Plug on the end of the small drain hose."}
+    - {id: "pump-cap", name: "Drain pump cap", description: "Screw cap with a handle. Holds back residual water."}
+    - {id: "impeller", name: "Pump impeller", description: "Must turn freely after cleaning."}
+- slug: bicycle-derailleur-drivetrain
+  name: Bicycle derailleur drivetrain (5–12 speed)
+  manufacturer: generic
+  category: bicycles
+  family: Derailleur bicycles
+  diagram: chain-wear
+  aliases: [bike chain, bicycle chain, cassette, drivetrain]
+  overview: >-
+    Chains do not literally stretch; wear at the pins and rollers lengthens the effective pitch.
+    A worn chain wears the cassette and chainrings, so measuring and replacing it on time is far
+    cheaper than replacing the whole drivetrain.
+  specifications:
+    - {label: "Nominal chain pitch", value: "1/2 inch (24 rivets = 12 inches)", verification: "sourced", source: "Park Tool, When to replace a worn chain"}
+    - {label: "Replace at (11-speed or more)", value: "0.5% wear", verification: "sourced", source: "Park Tool, When to replace a worn chain"}
+    - {label: "Replace at (10-speed or fewer)", value: "0.75% wear", verification: "sourced", source: "Park Tool, When to replace a worn chain"}
+    - {label: "Replace at (single-speed)", value: "1.0% wear", verification: "sourced", source: "Park Tool, When to replace a worn chain"}
+  components:
+    - {id: "chain", name: "Chain", description: "Inner and outer plate pairs joined by pins with rollers."}
+    - {id: "rollers", name: "Rollers", description: "Engage the teeth; wear here lengthens the pitch."}
+    - {id: "pins", name: "Pins (rivets)", description: "Join the links; counted when measuring with a ruler."}
+    - {id: "cassette", name: "Cassette", description: "Rear sprockets. Worn by an elongated chain."}
+    - {id: "chainring", name: "Chainring", description: "Front sprocket(s)."}
+- slug: passenger-car-tyres
+  name: Passenger car tyres and wheels
+  manufacturer: generic
+  category: tyres-wheels
+  family: Passenger cars and light trucks
+  diagram: tyre-check
+  aliases: [car tyres, car tires, tire pressure, tyre pressure]
+  overview: >-
+    Correct inflation affects braking, handling, tyre life and fuel use. The vehicle manufacturer's
+    recommended cold pressure is printed on the Tire and Loading Information label and in the
+    owner's manual. The maximum pressure moulded on the tyre sidewall is not the target.
+  specifications:
+    - {label: "Recommended pressure", value: "On the label at the driver's door edge or in the owner's manual", verification: "sourced", source: "NHTSA, Tires"}
+    - {label: "When to measure", value: "Cold, after at least 3 hours parked", verification: "sourced", source: "NHTSA, Tires"}
+    - {label: "Replace tyres at", value: "2/32 inch tread depth", verification: "sourced", source: "NHTSA, Tires"}
+  components:
+    - {id: "tyre", name: "Tyre", description: "Includes the sidewall, which carries size and maximum load/pressure markings."}
+    - {id: "tread", name: "Tread", description: "Contact surface. Wear bars show when tread is at the legal limit."}
+    - {id: "wheel", name: "Wheel rim", description: "Holds the tyre bead and valve."}
+    - {id: "valve-stem", name: "Valve stem", description: "Schrader valve used to measure and add air."}
+    - {id: "valve-cap", name: "Valve cap", description: "Keeps dirt and moisture out of the valve."}
+    - {id: "placard", name: "Tire and Loading Information label", description: "On the driver's side door edge. Lists recommended cold pressures."}

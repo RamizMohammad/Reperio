@@ -1,0 +1,338 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: t480-underside
+kind: diagram
+title: ThinkPad T480 underside
+alt: Laptop underside with base cover, six captive screws and removable rear battery with two locks.
+spec:
+  viewBox: 0 0 640 420
+  layers:
+  - id: chassis
+    name: Chassis
+  - id: internals
+    name: Internal parts
+  - id: cover
+    name: Base cover
+  - id: battery
+    name: Removable battery
+  elements:
+  - id: chassis
+    layer: chassis
+    shape: rect
+    role: body
+    attrs:
+      x: 40
+      y: 40
+      width: 560
+      height: 350
+      rx: 16
+    label: Bottom case
+    component: chassis
+  - id: cover
+    layer: cover
+    shape: rect
+    role: part
+    attrs:
+      x: 64
+      y: 60
+      width: 512
+      height: 226
+      rx: 8
+    label: Base cover assembly
+    component: base-cover
+    explode:
+      dx: 0
+      dy: -30
+  - id: vent
+    layer: cover
+    shape: path
+    role: detail
+    attrs:
+      d: M360 150 h150 M360 162 h150 M360 174 h150 M360 186 h150
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-1
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 100
+      cy: 88
+      r: 9
+    label: Captive screw
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-2
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 320
+      cy: 88
+      r: 9
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-3
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 540
+      cy: 88
+      r: 9
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-4
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 100
+      cy: 262
+      r: 9
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-5
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 320
+      cy: 262
+      r: 9
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: screw-6
+    layer: cover
+    shape: circle
+    role: fastener
+    attrs:
+      cx: 540
+      cy: 262
+      r: 9
+    component: captive-screws
+    explode:
+      dx: 0
+      dy: -30
+  - id: battery
+    layer: battery
+    shape: rect
+    role: part
+    attrs:
+      x: 64
+      y: 300
+      width: 512
+      height: 72
+      rx: 6
+    label: Removable battery
+    component: removable-battery
+    explode:
+      dx: 0
+      dy: 50
+  - id: lock-left
+    layer: battery
+    shape: rect
+    role: fastener
+    attrs:
+      x: 84
+      y: 328
+      width: 28
+      height: 14
+      rx: 2
+    label: Battery lock
+    component: battery-locks
+    explode:
+      dx: 0
+      dy: 50
+  - id: lock-right
+    layer: battery
+    shape: rect
+    role: fastener
+    attrs:
+      x: 528
+      y: 328
+      width: 28
+      height: 14
+      rx: 2
+    label: Battery lock
+    component: battery-locks
+    explode:
+      dx: 0
+      dy: 50
+  - id: internal-battery
+    layer: internals
+    shape: rect
+    role: hazard
+    attrs:
+      x: 84
+      y: 112
+      width: 230
+      height: 116
+      rx: 6
+    label: Built-in battery
+    component: internal-battery
+  - id: memory-area
+    layer: internals
+    shape: rect
+    role: part
+    attrs:
+      x: 370
+      y: 104
+      width: 170
+      height: 130
+      rx: 4
+    label: Memory sockets (under black sheet)
+    component: memory-slot
+  - id: board
+    layer: internals
+    shape: rect
+    role: ghost
+    attrs:
+      x: 330
+      y: 70
+      width: 246
+      height: 200
+      rx: 4
+    label: System board
+    component: system-board
+  callouts:
+  - target: screw-1
+    x: 20
+    y: 22
+    text: 6 captive screws, PH1
+  - target: lock-right
+    x: 610
+    y: 410
+    text: Slide both locks
+  views:
+  - id: underside
+    label: Underside
+    layers:
+    - chassis
+    - cover
+    - battery
+  - id: cover-removed
+    label: Cover removed
+    layers:
+    - chassis
+    - internals
+  sequences:
+  - id: remove-battery
+    title: Remove the rear battery
+    frames:
+    - duration: 1.2
+      caption: Find the two battery locks.
+      highlight:
+      - lock-left
+      - lock-right
+    - duration: 1.4
+      caption: Slide each lock to the unlocked position.
+      highlight:
+      - lock-left
+      - lock-right
+      transforms:
+        lock-left:
+          dx: -10
+        lock-right:
+          dx: 10
+    - duration: 1.6
+      caption: Remove the battery.
+      highlight:
+      - battery
+      transforms:
+        lock-left:
+          dx: -10
+          dy: 60
+          opacity: 0.3
+        lock-right:
+          dx: 10
+          dy: 60
+          opacity: 0.3
+        battery:
+          dy: 60
+          opacity: 0.3
+  - id: remove-cover
+    title: Loosen screws and lift the base cover
+    frames:
+    - duration: 1.2
+      caption: Six captive screws hold the cover.
+      highlight:
+      - screw-1
+      - screw-2
+      - screw-3
+      - screw-4
+      - screw-5
+      - screw-6
+      hidden:
+      - battery
+      - lock-left
+      - lock-right
+    - duration: 1.8
+      caption: Loosen each screw. They stay in the cover.
+      highlight:
+      - screw-1
+      - screw-2
+      - screw-3
+      - screw-4
+      - screw-5
+      - screw-6
+      hidden:
+      - battery
+      - lock-left
+      - lock-right
+      transforms:
+        screw-1:
+          rotate: -360
+        screw-2:
+          rotate: -360
+        screw-3:
+          rotate: -360
+        screw-4:
+          rotate: -360
+        screw-5:
+          rotate: -360
+        screw-6:
+          rotate: -360
+    - duration: 1.8
+      caption: Release the clips around the edge and lift the cover.
+      highlight:
+      - cover
+      hidden:
+      - battery
+      - lock-left
+      - lock-right
+      transforms:
+        screw-1:
+          dy: -36
+          opacity: 0.25
+        screw-2:
+          dy: -36
+          opacity: 0.25
+        screw-3:
+          dy: -36
+          opacity: 0.25
+        screw-4:
+          dy: -36
+          opacity: 0.25
+        screw-5:
+          dy: -36
+          opacity: 0.25
+        screw-6:
+          dy: -36
+          opacity: 0.25
+        cover:
+          dy: -36
+          opacity: 0.25
+        vent:
+          dy: -36
+          opacity: 0.25

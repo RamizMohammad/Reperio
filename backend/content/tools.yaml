@@ -1,0 +1,92 @@
+- slug: nitrile-gloves
+  name: Nitrile gloves
+  icon: hand
+  purpose: Keep caustic battery residue and dirty water off your skin.
+  specification: Disposable, chemical-resistant.
+- slug: safety-glasses
+  name: Safety glasses
+  icon: glasses
+  purpose: Protect your eyes from splashes and flicked residue.
+  specification: Impact-rated, with side protection.
+- slug: cotton-swabs
+  name: Cotton swabs
+  icon: brush
+  purpose: Apply cleaning liquid precisely to contacts.
+- slug: soft-toothbrush
+  name: Soft toothbrush
+  icon: brush
+  purpose: Scrub stubborn residue from contacts and springs.
+  alternatives: [Small stiff paintbrush]
+- slug: white-vinegar
+  name: White vinegar or lemon juice
+  icon: flask
+  purpose: Mild acid that neutralises alkaline (potassium hydroxide) battery residue.
+  specification: Household strength. A few drops are enough.
+- slug: pencil-eraser
+  name: Rubber eraser
+  icon: eraser
+  purpose: Buff contacts back to bare metal after cleaning.
+- slug: lint-free-cloth
+  name: Lint-free cloth
+  icon: square
+  purpose: Dry contacts and wipe surfaces without leaving fibres.
+- slug: phillips-1
+  name: Phillips #1 screwdriver
+  icon: screwdriver
+  purpose: Loosen the captive screws of a laptop base cover.
+  specification: PH1 tip, magnetic tip helpful.
+- slug: plastic-opening-tool
+  name: Plastic opening tool
+  icon: pick
+  purpose: Release snap clips without scratching or bending the case.
+  alternatives: [Guitar pick, Old plastic card]
+- slug: nylon-spudger
+  name: Nylon spudger
+  icon: pick
+  purpose: Non-conductive tool for connectors and lifting parts near batteries.
+- slug: esd-strap
+  name: Antistatic wrist strap
+  icon: link
+  purpose: Keep you at the same potential as the device to avoid electrostatic damage to memory and boards.
+  alternatives: [Touch a grounded metal object frequently]
+- slug: shallow-container
+  name: Shallow container
+  icon: tray
+  purpose: Collect water drained from the appliance. It must fit under the drain point.
+  specification: Low and wide; have several or empty it as it fills.
+- slug: towel
+  name: Absorbent towels
+  icon: square
+  purpose: Catch residual water from the pump opening.
+- slug: flashlight
+  name: Flashlight
+  icon: flashlight
+  purpose: Inspect dark openings and screens.
+- slug: chain-wear-indicator
+  name: Chain wear indicator
+  icon: ruler
+  purpose: Measures chain elongation at 0.5% / 0.75% (and 1.0% on some tools).
+  specification: For example Park Tool CC-3.2 or CC-4.2.
+  alternatives: [Steel ruler in inches]
+- slug: steel-ruler
+  name: Steel ruler (inches)
+  icon: ruler
+  purpose: Ballpark chain wear check across 12 inches.
+- slug: rag
+  name: Clean rag
+  icon: square
+  purpose: Wipe the chain before measuring.
+- slug: tire-pressure-gauge
+  name: Tyre pressure gauge
+  icon: gauge
+  purpose: Measure tyre inflation pressure.
+  specification: Reads in the unit on your vehicle's label (kPa and/or psi).
+- slug: air-inflator
+  name: Air compressor or inflator
+  icon: wind
+  purpose: Add air to reach the recommended cold pressure.
+  alternatives: [Service station air line]
+- slug: tread-depth-gauge
+  name: Tread depth gauge or coin
+  icon: ruler
+  purpose: Check remaining tread depth.

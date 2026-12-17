@@ -1,0 +1,210 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: tyre-check
+kind: diagram
+title: Checking tyre pressure
+alt: A tyre with its valve stem and cap, a pressure gauge, and the Tire and Loading Information label.
+spec:
+  viewBox: 0 0 640 390
+  layers:
+  - id: tyre
+    name: Tyre and wheel
+  - id: valve
+    name: Valve
+  - id: gauge
+    name: Gauge
+  - id: placard
+    name: Door label
+  elements:
+  - id: tyre
+    layer: tyre
+    shape: circle
+    role: body
+    attrs:
+      cx: 220
+      cy: 210
+      r: 160
+    label: Tyre
+    component: tyre
+  - id: tread
+    layer: tyre
+    shape: circle
+    role: detail
+    attrs:
+      cx: 220
+      cy: 210
+      r: 152
+    label: Tread
+    component: tread
+  - id: rim
+    layer: tyre
+    shape: circle
+    role: part
+    attrs:
+      cx: 220
+      cy: 210
+      r: 100
+    label: Wheel rim
+    component: wheel
+  - id: hub
+    layer: tyre
+    shape: circle
+    role: detail
+    attrs:
+      cx: 220
+      cy: 210
+      r: 30
+    component: wheel
+  - id: valve
+    layer: valve
+    shape: rect
+    role: part
+    attrs:
+      x: 214
+      y: 106
+      width: 12
+      height: 24
+      rx: 2
+    label: Valve stem
+    component: valve-stem
+  - id: valve-cap
+    layer: valve
+    shape: rect
+    role: fastener
+    attrs:
+      x: 212
+      y: 94
+      width: 16
+      height: 14
+      rx: 2
+    label: Valve cap
+    component: valve-cap
+  - id: gauge-body
+    layer: gauge
+    shape: rect
+    role: annotation
+    attrs:
+      x: 384
+      y: 40
+      width: 36
+      height: 104
+      rx: 6
+    label: Pressure gauge
+  - id: gauge-head
+    layer: gauge
+    shape: rect
+    role: annotation
+    attrs:
+      x: 392
+      y: 144
+      width: 20
+      height: 26
+      rx: 3
+  - id: placard
+    layer: placard
+    shape: rect
+    role: part
+    attrs:
+      x: 430
+      y: 250
+      width: 190
+      height: 110
+      rx: 4
+    label: Tire and Loading Information label
+    component: placard
+  - id: placard-title
+    layer: placard
+    shape: text
+    role: annotation
+    attrs:
+      x: 442
+      y: 276
+      text: TIRE AND LOADING INFORMATION
+    component: placard
+  - id: placard-line-1
+    layer: placard
+    shape: text
+    role: annotation
+    attrs:
+      x: 442
+      y: 304
+      text: 'Cold tire pressure: front ___'
+    component: placard
+  - id: placard-line-2
+    layer: placard
+    shape: text
+    role: annotation
+    attrs:
+      x: 442
+      y: 326
+      text: 'Cold tire pressure: rear ___'
+    component: placard
+  - id: placard-line-3
+    layer: placard
+    shape: text
+    role: annotation
+    attrs:
+      x: 442
+      y: 348
+      text: Use the values printed on yours
+    component: placard
+  callouts:
+  - target: valve-cap
+    x: 60
+    y: 30
+    text: 'Keep the cap: it keeps dirt out'
+  views:
+  - id: all
+    label: Tyre, gauge and label
+    layers:
+    - tyre
+    - valve
+    - gauge
+    - placard
+  - id: label
+    label: Door label
+    layers:
+    - placard
+  sequences:
+  - id: measure
+    title: Measure the pressure
+    frames:
+    - duration: 1.2
+      caption: Unscrew the valve cap and keep it safe.
+      highlight:
+      - valve-cap
+    - duration: 1.4
+      caption: Cap removed.
+      highlight:
+      - valve
+      transforms:
+        valve-cap:
+          dx: -60
+          dy: -40
+          opacity: 0.4
+    - duration: 1.8
+      caption: Press the gauge squarely onto the valve and read it.
+      highlight:
+      - gauge-body
+      - gauge-head
+      - valve
+      transforms:
+        valve-cap:
+          dx: -60
+          dy: -40
+          opacity: 0.4
+        gauge-body:
+          dx: -182
+          dy: -76
+        gauge-head:
+          dx: -182
+          dy: -76
+    - duration: 1.6
+      caption: Compare with the cold pressure on the door label.
+      highlight:
+      - placard
+      - placard-line-1
+      transforms:
+        valve-cap:
+          dx: -60
+          dy: -40
+          opacity: 0.4

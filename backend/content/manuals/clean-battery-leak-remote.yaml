@@ -1,0 +1,188 @@
+slug: clean-battery-leak-remote
+product: ir-remote-control-aa
+category: remotes-small-devices
+problems: [battery-leakage, device-wont-power-on]
+featured: true
+verification: unreviewed
+change_note: Initial publication from the Energizer leakage clean-up guidance
+content:
+  title: Clean battery leakage from a remote control
+  summary: >-
+    Remove leaking alkaline cells, neutralise the caustic residue with a mild acid, dry and buff the
+    contacts, and confirm the remote works again with fresh cells.
+  kind: repair
+  problem_description: >-
+    The remote has stopped working, or works only when pressed hard, and there is white, crusty or
+    blue-green residue on the cells or the spring and flat contacts. Alkaline cells that leak release
+    potassium hydroxide, which corrodes the contacts and blocks the electrical path.
+  objective: >-
+    Restore clean metal-to-metal contact at both ends of each cell, without spreading the residue or
+    letting liquid into the circuit board.
+  difficulty: beginner
+  estimated_minutes: {min: 15, max: 30}
+  skill_level: No prior experience needed
+  safety_level: moderate
+  scope:
+    covers:
+      - Remotes and small devices powered by alkaline AA or AAA cells
+      - Residue on cells and on the spring and flat contacts
+    excludes:
+      - Rechargeable lithium-ion packs (swollen or leaking lithium cells need different handling)
+      - Corrosion that has spread onto the circuit board inside the housing
+      - Contacts that have broken off or rusted through
+  safety:
+    hazards:
+      - {type: chemical, text: "Leaked alkaline electrolyte (potassium hydroxide) is caustic and can irritate skin and badly injure eyes."}
+      - {type: battery, text: "Leaking cells must not be recharged, reused or thrown loose into a bin."}
+    ppe:
+      - Nitrile or rubber gloves
+      - Safety glasses
+    isolation:
+      - Take all cells out before cleaning, so the device has no power source while it is wet.
+    warnings:
+      - Do not touch the residue with bare hands or rub your eyes while working.
+      - If residue gets on your skin, rinse with plenty of water. If it gets in your eyes, rinse for several minutes and get medical advice.
+      - Use only a few drops of liquid. Never pour it into the compartment.
+    gates:
+      - id: ppe-on
+        title: Gloves and eye protection on
+        text: I am wearing gloves and safety glasses, and I will not touch the residue with bare skin.
+        requires: acknowledge
+  tools:
+    - {tool: nitrile-gloves, purpose: Keep caustic residue off your skin}
+    - {tool: safety-glasses, purpose: Protect your eyes from flakes and splashes}
+    - {tool: cotton-swabs, quantity: 6, purpose: Apply the neutraliser and lift residue, alternatives: [Corner of a cloth wrapped on a toothpick]}
+    - {tool: white-vinegar, purpose: Mild acid that neutralises the alkaline residue, alternatives: [Lemon juice]}
+    - {tool: soft-toothbrush, purpose: Loosen stubborn crust, notes: Use one you will not use again for teeth}
+    - {tool: pencil-eraser, purpose: Buff light tarnish off the dried contacts}
+    - {tool: lint-free-cloth, purpose: Dry the compartment}
+  parts:
+    - {part: alkaline-aa-cells, quantity: 2, notes: "Match the size, type and count marked in the compartment (AA or AAA)."}
+  prerequisites:
+    - A small plastic bag to hold the leaking cells
+    - A well-lit, washable work surface such as a tray or old newspaper
+  steps:
+    - title: Put on protection and open the compartment
+      objective: Get access to the cells without touching the residue.
+      description: >-
+        Put on gloves and safety glasses. Slide or unclip the battery cover and set it aside on your
+        work surface. Look at how the cells sit and note which end of each faces the spring.
+      details: >-
+        The spring always touches the flat negative (−) end of a cell. The flat contact touches the
+        raised positive (+) end. Many compartments also have + and − marks moulded into the plastic.
+      visual: {asset: remote-battery-compartment, view: before, caption: "Two cells in a compartment, with residue at a spring and a flat contact."}
+      highlighted_components: [battery-cover, battery-compartment, corrosion]
+      tools: [nitrile-gloves, safety-glasses]
+      warnings:
+        - {level: caution, text: "Flakes of dried residue can drop off when you remove the cover. Keep your face away from the opening."}
+      expected_result: The cells and contacts are visible and you know which way each cell faces.
+      verification: You can point to the spring (−) and flat (+) contact for each cell.
+      troubleshooting:
+        - If the cover is stuck with residue, push it gently along its slide with a fingertip in a gloved hand. Do not lever it with a knife.
+    - title: Remove and bag the leaking cells
+      objective: Take the source of the leak out of the device.
+      description: >-
+        Lift each cell out, starting from its positive end. Put both cells straight into the plastic
+        bag and close it. Replace all the cells in the device, even ones that do not look damaged.
+      visual: {asset: remote-battery-compartment, sequence: remove-cells, caption: "Lift the cells out and bag them."}
+      highlighted_components: [batteries]
+      tools: [nitrile-gloves]
+      warnings:
+        - {level: danger, text: "Do not try to recharge, heat or reuse a leaking cell."}
+      expected_result: The compartment is empty and the old cells are sealed in a bag.
+      verification: No cells remain in the compartment.
+      troubleshooting:
+        - If a cell is stuck by residue, rock it gently from side to side. A plastic tool can help, but do not bend the spring.
+    - title: Neutralise the residue
+      objective: Turn the caustic residue into a harmless deposit you can wipe away.
+      description: >-
+        Dip a cotton swab in white vinegar or lemon juice and squeeze out the excess against the
+        bottle rim. Dab it onto the residue on each contact. The residue may fizz as it reacts. Keep
+        dabbing with fresh swabs until the fizzing stops.
+      details: >-
+        Vinegar and lemon juice are mild acids that neutralise the alkaline residue. Work one contact
+        at a time and use only a few drops, so liquid does not run past the contacts into the housing.
+      visual: {asset: remote-battery-compartment, sequence: neutralise, caption: "Dab, let it fizz, repeat with a fresh swab."}
+      highlighted_components: [corrosion, spring-contact, flat-contact]
+      tools: [nitrile-gloves, safety-glasses, cotton-swabs, white-vinegar]
+      warnings:
+        - {level: caution, text: "A dripping swab can carry liquid into the circuit board. Squeeze it almost dry first."}
+      expected_result: The residue no longer fizzes when touched with a fresh damp swab.
+      verification: A fresh swab dabbed on each contact causes no fizzing.
+    - title: Scrub off stubborn crust
+      objective: Remove any deposit that is still stuck to the metal.
+      description: >-
+        If crust remains after neutralising, scrub it lightly with a soft toothbrush dampened with a
+        drop of vinegar. Brush away from the circuit board side of the compartment. Wipe loosened
+        material out with a dry swab.
+      highlighted_components: [spring-contact, flat-contact]
+      tools: [soft-toothbrush, white-vinegar, cotton-swabs]
+      expected_result: The contact surfaces show metal rather than crust.
+      verification: Hold the compartment under good light. No white or green deposit is visible on the contact faces.
+      troubleshooting:
+        - If the metal is pitted or rusted through, cleaning will not restore it. The contact needs replacing, which is outside this guide.
+    - title: Dry the compartment completely
+      objective: Make sure no liquid is left before you fit new cells.
+      description: >-
+        Wipe the compartment and contacts with a lint-free cloth, then leave the device face down
+        with the compartment open for at least 15 minutes so any remaining moisture can evaporate.
+      visual: {asset: remote-battery-compartment, view: exposed, caption: "Compartment empty and drying."}
+      highlighted_components: [battery-compartment]
+      tools: [lint-free-cloth]
+      warnings:
+        - {level: caution, text: "Do not use a hair dryer on high heat. It can warp the plastic."}
+      expected_result: The compartment is dry to the touch.
+      verification: A dry swab pressed onto each contact comes away dry and clean.
+    - title: Buff the contacts
+      objective: Restore a bright conductive surface.
+      description: >-
+        Rub each flat contact and the tip of each spring with a pencil eraser until the metal looks
+        bright. Brush the eraser crumbs out of the compartment. If a spring has been pressed flat,
+        lift it gently with a fingernail so it springs back.
+      visual: {asset: remote-battery-compartment, view: after, caption: "Clean contacts, ready for new cells."}
+      highlighted_components: [spring-contact, flat-contact]
+      tools: [pencil-eraser]
+      expected_result: All contacts are bright, dry and free of crumbs.
+      verification: Each spring rises above the compartment floor and each flat contact is shiny.
+    - title: Fit fresh cells and test
+      objective: Confirm the remote works.
+      description: >-
+        Fit new cells of the type marked in the compartment, with the flat negative end of each cell
+        against its spring. Refit the cover. Press a few buttons while pointing the remote at the
+        device it controls.
+      details: >-
+        Most phone cameras show the infrared LED flashing when you look at the front of the remote
+        through the camera and press a button. This tells you the remote is transmitting even if the
+        TV does not respond.
+      highlighted_components: [batteries, battery-cover]
+      expected_result: The device responds to the remote.
+      verification: Every button you try gives a response, or the camera shows the infrared LED flashing.
+      troubleshooting:
+        - If nothing works, check that each cell faces the right way.
+        - If only some buttons fail, the fault is in the keypad rather than the battery contacts.
+        - If the LED does not flash with fresh, correctly fitted cells, corrosion may have reached the board inside. That repair is outside this guide.
+  completion:
+    final_checks:
+      - Cells fitted in the orientation marked in the compartment
+      - Cover clipped fully shut
+      - No residue left on the work surface or gloves
+    testing_procedure:
+      - Point the remote at the device and press power, volume and a channel or arrow button.
+      - If unsure, view the remote's LED through a phone camera while pressing a button.
+    expected_condition: The remote responds normally and the contacts are clean and dry.
+    verification_tests:
+      - Device responds from normal viewing distance
+    post_repair_issues:
+      - Intermittent response can mean a spring is still low. Lift it slightly so it presses firmly on the cell.
+    maintenance:
+      - Take cells out of remotes that will not be used for several months.
+      - Replace all cells in a device at the same time, with the same type.
+      - Dispose of the bagged cells through a battery collection point, as local rules require.
+  specifications:
+    - {label: "Residue from alkaline leakage", value: "Potassium hydroxide (alkaline, caustic)", verification: sourced, source: "Energizer, How to clean up battery leakage"}
+    - {label: "Neutraliser", value: "A few drops of white vinegar or lemon juice", verification: sourced, source: "Energizer, How to clean up battery leakage"}
+  references:
+    - title: How to clean up battery leakage
+      publisher: Energizer
+      accessed: "2026-12-17"
+      note: Potassium hydroxide residue; gloves and eye protection; neutralise with a few drops of vinegar or lemon juice; toothbrush for stubborn residue; dry fully; buff with a pencil eraser; bag cells for disposal.

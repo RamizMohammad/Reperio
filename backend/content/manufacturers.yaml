@@ -1,0 +1,9 @@
+- slug: generic
+  name: Generic / multiple manufacturers
+  description: Procedures that apply across many brands. Check your own product's documentation for model-specific values.
+- slug: lenovo
+  name: Lenovo
+  website: https://www.lenovo.com
+- slug: bosch
+  name: Bosch Home Appliances
+  website: https://www.bosch-home.com

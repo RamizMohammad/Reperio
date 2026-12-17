@@ -1,0 +1,177 @@
+slug: bosch-washer-clean-drain-pump
+product: bosch-wau28ps9sn
+category: laundry
+problems: [washer-not-draining, strange-noises]
+featured: true
+verification: unreviewed
+change_note: Initial publication from Bosch instruction manual 9001539473 (B)
+content:
+  title: Drain and clean the drain pump of a Bosch WAU28PS9SN washer
+  summary: >-
+    Let the water cool, isolate the machine, empty it through the small drain hose, then open, clean
+    and refit the drain pump cap and run a short Drain programme.
+  kind: maintenance
+  problem_description: >-
+    Water stays in the drum after a programme, the machine stops with a drain fault, the pump hums
+    without pumping, or laundry comes out much wetter than usual. A blocked drain pump is a common
+    cause: small items, lint and fluff collect in front of the pump impeller.
+  objective: >-
+    Empty the remaining water safely, clear the drain pump, and confirm the machine pumps out normally.
+  difficulty: beginner
+  estimated_minutes: {min: 30, max: 60}
+  skill_level: No tools needed; must be able to kneel at the front of the machine
+  safety_level: high
+  scope:
+    covers:
+      - Emptying the machine through the small drain hose
+      - Opening and cleaning the drain pump cap and housing
+    excludes:
+      - Replacing the drain pump or its motor
+      - Blocked drain hoses or household waste pipes behind the machine
+      - Opening the door while water is in the drum (use the emergency release in the manual)
+  safety:
+    hazards:
+      - {type: thermal, text: "Water in the machine can be hot enough to scald if it was washing at a high temperature."}
+      - {type: electrical, text: "The machine is mains powered and water will run out near it."}
+      - {type: other, text: "Spilled water on the floor is a slip hazard."}
+    ppe:
+      - Rubber gloves (pump residue can be dirty)
+    isolation:
+      - Switch the machine off.
+      - Turn off the water tap.
+      - Pull out the mains plug.
+      - Wait until the water has cooled.
+    warnings:
+      - Never open the pump cap or drain hose while the water is still hot.
+      - Do not open the door while water is visible in the drum.
+      - Unscrew the pump cap carefully. Residual water will run out even after draining.
+    gates:
+      - id: isolated
+        title: Machine isolated and water cooled
+        text: The machine is switched off, the tap is off, the mains plug is out and the water has had time to cool.
+        requires: acknowledge
+  tools:
+    - {tool: shallow-container, purpose: Catch water from the small drain hose, notes: A baking tray or flat dish fits under the opening}
+    - {tool: towel, quantity: 2, purpose: Soak up water that runs onto the floor}
+    - {tool: flashlight, purpose: Inspect the pump housing and impeller}
+    - {tool: nitrile-gloves, purpose: Keep hands clean when removing debris}
+  prerequisites:
+    - Clear the floor in front of the lower right of the machine.
+    - Have somewhere to empty the container several times.
+  steps:
+    - title: Isolate the machine and let the water cool
+      objective: Remove the electrical and scalding risks.
+      description: >-
+        Switch the machine off, turn off the water tap and pull out the mains plug. If the last
+        programme ran at a high temperature, wait for the water to cool before going further.
+      highlighted_components: [cabinet]
+      warnings:
+        - {level: danger, text: "Risk of scalding. Hot water can come out of the drain hose and pump."}
+      expected_result: The machine has no power and the water is no longer hot.
+      verification: The display is dark and the front of the drum glass is not warm to the touch.
+    - title: Open the maintenance flap
+      objective: Reach the drain hose and pump cap.
+      description: >-
+        Lay towels on the floor in front of the lower right of the machine. Open the maintenance flap
+        and remove it.
+      visual: {asset: washer-front-lower, sequence: open-flap, caption: "The maintenance flap is at the lower front."}
+      highlighted_components: [maintenance-flap]
+      tools: [towel]
+      expected_result: The small drain hose and pump cap are visible.
+      verification: You can see the round pump cap and the hose clipped beside it.
+    - title: Drain the water through the small hose
+      objective: Empty the machine before opening the pump.
+      description: >-
+        Place the shallow container under the opening. Pull the small drain hose out of its holder,
+        hold it over the container and take off the sealing cap. Let the water run out. When the
+        container is nearly full, put the cap back on, empty the container and repeat until no more
+        water comes out.
+      visual: {asset: washer-front-lower, sequence: drain, caption: "Container under the opening, cap off, let it run."}
+      highlighted_components: [drain-hose, sealing-cap]
+      tools: [shallow-container, towel]
+      warnings:
+        - {level: caution, text: "There can be several litres of water. Empty the container before it overflows."}
+      expected_result: Water has stopped flowing from the hose.
+      verification: The hose stays dry for a minute with its cap off.
+      troubleshooting:
+        - If water barely trickles, debris may be blocking the hose. Let it drain slowly; it will empty further when the pump cap is opened.
+    - title: Close the drain hose
+      objective: Seal the hose before opening the pump.
+      description: >-
+        Press the sealing cap firmly back onto the hose and clip the hose back into its holder.
+      highlighted_components: [sealing-cap, drain-hose]
+      expected_result: The hose is capped and stowed.
+      verification: The cap does not come off when you tug it lightly.
+    - title: Open the pump cap
+      objective: Expose the inside of the drain pump.
+      description: >-
+        Keep the towels and container in place. Unscrew the pump cap carefully and remove it. More
+        water will run out.
+      details: >-
+        Turn the cap slowly at first so the remaining water comes out in a controlled flow rather
+        than all at once.
+      visual: {asset: washer-front-lower, sequence: pump-cap, caption: "Unscrew, clean, refit with the handle vertical."}
+      highlighted_components: [pump-cap]
+      tools: [towel, shallow-container]
+      warnings:
+        - {level: caution, text: "Residual water runs out when the cap is loosened."}
+      expected_result: The cap is out and the pump housing is open.
+      verification: You can see into the pump housing.
+    - title: Clean the cap, thread and pump housing
+      objective: Remove whatever is blocking the pump.
+      description: >-
+        Remove any foreign objects and lint from the cap, its thread and the inside of the pump
+        housing. Shine a light into the housing and check that the impeller can be turned freely.
+      highlighted_components: [pump-cap, impeller]
+      tools: [flashlight, nitrile-gloves]
+      expected_result: The housing is clear and the impeller turns without catching.
+      verification: The impeller spins freely when nudged with a gloved finger.
+      troubleshooting:
+        - If the impeller will not turn and nothing is visibly stuck, the pump may be faulty. Contact a service technician.
+    - title: Refit the pump cap and flap
+      objective: Seal the pump securely.
+      description: >-
+        Screw the pump cap back in firmly. The handle must end up vertical. Refit the maintenance
+        flap.
+      highlighted_components: [pump-cap, maintenance-flap]
+      warnings:
+        - {level: caution, text: "A cap that is not fully tightened will leak during the next wash."}
+      expected_result: The cap is tight with its handle vertical and the flap is back in place.
+      verification: The handle points straight up and down.
+    - title: Restore power and run a Drain programme
+      objective: Confirm the machine pumps out normally and the cap does not leak.
+      description: >-
+        Turn the water tap on and put the plug back in. Pour about one litre of water into the manual
+        dosing compartment of the detergent drawer, then select and start the Drain programme. Watch
+        the area around the flap while it runs.
+      highlighted_components: [detergent-drawer, pump-cap]
+      expected_result: The water pumps out and no water appears around the flap.
+      verification: The programme finishes without a fault and the towels stay dry.
+      troubleshooting:
+        - If water leaks at the flap, switch off, unplug, and tighten the pump cap.
+        - If the machine still will not pump out, the cause may be further downstream. Contact a service technician.
+  completion:
+    final_checks:
+      - Drain hose capped and clipped in
+      - Pump cap tight with handle vertical
+      - Maintenance flap refitted
+      - Water tap on and plug in
+    testing_procedure:
+      - Run the Drain programme with about one litre of water in the manual dosing compartment.
+      - Check for leaks at the flap during and after the programme.
+    expected_condition: The machine drains fully with no leaks.
+    verification_tests:
+      - Drain programme completes without a fault
+    post_repair_issues:
+      - Leaks at the flap usually mean the pump cap is not fully tightened.
+    maintenance:
+      - Check pockets before washing; coins, hair clips and tissues are common pump blockages.
+  specifications:
+    - {label: "Water to add for the test", value: "About 1 litre into the manual dosing compartment", verification: sourced, source: "Bosch instruction manual 9001539473 (B)"}
+    - {label: "Pump cap position when refitted", value: "Handle vertical", verification: sourced, source: "Bosch instruction manual 9001539473 (B)"}
+    - {label: "Pump cap unscrewing direction", value: "Not stated in the instruction manual", verification: requires_verification}
+  references:
+    - title: Instruction manual WAU28PS9SN (9001539473, B)
+      publisher: Bosch
+      accessed: "2026-12-17"
+      note: Pages 48 to 50 for cleaning the drain pump and the Drain programme afterwards; page 64 for the emergency door release.

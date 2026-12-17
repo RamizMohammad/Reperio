@@ -1,0 +1,145 @@
+slug: car-check-tyre-pressure-tread
+product: passenger-car-tyres
+category: tyres-wheels
+problems: [low-tyre-pressure]
+featured: true
+verification: unreviewed
+change_note: Initial publication from NHTSA tyre guidance
+content:
+  title: Check car tyre pressure and tread depth
+  summary: >-
+    Measure each tyre's cold pressure against the vehicle label, adjust it, and check the tread
+    depth so you know when tyres need replacing.
+  kind: maintenance
+  problem_description: >-
+    The tyre pressure warning light is on, a tyre looks low, or it is time for the monthly check.
+    Under-inflated tyres wear faster, increase stopping distance and can overheat.
+  objective: Set every tyre, including the spare, to the recommended cold pressure and confirm the tread is above the replacement limit.
+  difficulty: beginner
+  estimated_minutes: {min: 15, max: 30}
+  skill_level: No prior experience needed
+  safety_level: high
+  scope:
+    covers:
+      - Passenger cars and light trucks with Schrader valves
+      - Pressure check and adjustment, tread depth check
+    excludes:
+      - Repairing punctures or changing a wheel
+      - Tyres that are cut, bulging or have exposed cords (replace them; do not inflate and drive)
+  safety:
+    hazards:
+      - {type: vehicle, text: "Working beside a vehicle exposes you to passing traffic and to the vehicle rolling."}
+      - {type: pressure, text: "Over-inflating a tyre, or inflating a damaged one, can cause it to fail."}
+    ppe:
+      - High-visibility clothing if you are near traffic
+    isolation:
+      - Park on level ground away from traffic.
+      - Switch the engine off and apply the parking brake.
+    warnings:
+      - Never inflate above the maximum pressure moulded on the tyre sidewall.
+      - Do not inflate a tyre with visible damage. Have it inspected.
+    gates:
+      - id: vehicle-secured
+        title: Vehicle secured
+        text: The car is parked on level ground away from traffic, with the engine off and the parking brake on.
+        requires: acknowledge
+  tools:
+    - {tool: tire-pressure-gauge, purpose: Measure pressure accurately, notes: Gauges on forecourt air lines can be inaccurate}
+    - {tool: air-inflator, purpose: Add air, alternatives: [Forecourt air line]}
+    - {tool: tread-depth-gauge, purpose: Measure tread depth, alternatives: [Penny test]}
+    - {tool: flashlight, purpose: See the tread and sidewalls clearly}
+  prerequisites:
+    - Check pressure when the tyres are cold, after the car has been parked for at least three hours.
+  steps:
+    - title: Find the recommended pressure
+      objective: Know the target values for this vehicle.
+      description: >-
+        Open the driver's door and find the Tire and Loading Information label on the door edge, or
+        look in the owner's manual. Note the cold pressure for the front and rear tyres and for the
+        spare.
+      details: >-
+        The pressure moulded into the tyre sidewall is the maximum the tyre can hold, not the value
+        your car needs.
+      visual: {asset: tyre-check, view: label, caption: "The label lists the recommended cold pressures."}
+      highlighted_components: [placard]
+      expected_result: You have the recommended front, rear and spare pressures.
+      verification: The values you noted come from the vehicle label or manual, not the tyre sidewall.
+    - title: Measure each tyre's pressure
+      objective: Get an accurate cold reading.
+      description: >-
+        Unscrew the valve cap and keep it. Press the gauge squarely onto the valve until the hissing
+        stops, then read it. Repeat for every tyre, including the spare.
+      visual: {asset: tyre-check, sequence: measure, caption: "Cap off, gauge on squarely, compare with the label."}
+      highlighted_components: [valve-stem, valve-cap]
+      tools: [tire-pressure-gauge]
+      expected_result: A reading for each tyre.
+      verification: Two readings on the same tyre agree.
+      troubleshooting:
+        - If air keeps hissing, the gauge is not square on the valve. Press it on straight.
+    - title: Adjust the pressure
+      objective: Bring each tyre to the recommended value.
+      description: >-
+        Add air in short bursts and recheck with the gauge until the reading matches the label. If a
+        tyre is above the value, press the valve core briefly to release air and recheck.
+      details: >-
+        If you have to check after driving, the tyres are warm and read higher than their cold
+        pressure. Recheck when they are cold rather than letting air out of a warm tyre.
+      highlighted_components: [valve-stem]
+      tools: [air-inflator, tire-pressure-gauge]
+      warnings:
+        - {level: danger, text: "Never exceed the maximum pressure moulded on the tyre sidewall."}
+      expected_result: Every tyre is at its recommended cold pressure.
+      verification: Final gauge readings match the label.
+      troubleshooting:
+        - If a tyre keeps losing pressure, it may have a puncture or a leaking valve. Have it inspected.
+    - title: Refit the valve caps
+      objective: Keep dirt and moisture out of the valves.
+      description: Screw each valve cap back on finger-tight.
+      highlighted_components: [valve-cap]
+      expected_result: Every valve has its cap.
+      verification: Each cap is on and does not spin loose.
+    - title: Check tread depth
+      objective: Make sure the tyres have enough tread.
+      description: >-
+        Measure the tread depth in several grooves across each tyre with a tread depth gauge. Without
+        a gauge, insert a penny head first into a groove: if you can see all of Lincoln's head, the
+        tread is at or below 2/32 inch. Also look for the tread wear bars level with the tread.
+      highlighted_components: [tread]
+      tools: [tread-depth-gauge, flashlight]
+      expected_result: A depth reading for each tyre.
+      verification: No reading is at or below 2/32 inch.
+      troubleshooting:
+        - Uneven wear across the tyre can indicate incorrect pressure or alignment. Have it checked.
+    - title: Inspect the sidewalls
+      objective: Spot damage that pressure checks miss.
+      description: >-
+        Look along both sidewalls of each tyre with a light for cuts, cracks, bulges or objects
+        stuck in the tread.
+      highlighted_components: [tyre]
+      tools: [flashlight]
+      expected_result: You know whether any tyre has visible damage.
+      verification: Every tyre has been inspected all the way round.
+  completion:
+    final_checks:
+      - All tyres, including the spare, at the recommended cold pressure
+      - All valve caps refitted
+      - Tread above 2/32 inch on every tyre
+    testing_procedure:
+      - If the pressure warning light was on, drive a short distance; on many cars it goes out once pressures are correct.
+    expected_condition: Tyres correctly inflated with adequate tread and no visible damage.
+    post_repair_issues:
+      - A warning light that stays on can mean a slow leak or a sensor fault. Have it checked.
+    maintenance:
+      - Check pressure at least once a month, including the spare.
+      - Replace tyres when tread reaches 2/32 inch.
+  specifications:
+    - {label: "Recommended pressure", value: "On the Tire and Loading Information label or in the owner's manual", verification: sourced, source: "NHTSA, Tires"}
+    - {label: "Cold tyres", value: "Not driven for at least 3 hours", verification: sourced, source: "NHTSA, Tires"}
+    - {label: "Replace at", value: "2/32 inch tread depth", verification: sourced, source: "NHTSA, Tires"}
+    - {label: "Recommended pressure for your car", value: "Read from your own vehicle label", verification: requires_verification}
+  references:
+    - title: Tires
+      publisher: NHTSA
+      url: https://www.nhtsa.gov/equipment/tires
+      accessed: "2026-12-17"
+      note: Cold pressure definition, monthly checks including the spare, label location, sidewall maximum is not the target, penny test, replace at 2/32 inch.

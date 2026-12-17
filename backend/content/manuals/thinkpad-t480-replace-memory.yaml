@@ -1,0 +1,220 @@
+slug: thinkpad-t480-replace-memory
+product: lenovo-thinkpad-t480
+category: laptops
+problems: [laptop-low-memory]
+featured: true
+verification: unreviewed
+change_note: Initial publication from iFixit guide 139943
+content:
+  title: Replace or add memory in a ThinkPad T480
+  summary: >-
+    Disable power, remove the rear battery and base cover, then swap or add a DDR4 SO-DIMM module in
+    one of the two memory sockets.
+  kind: repair
+  problem_description: >-
+    The laptop is slow with many programs open and constantly uses its swap file, or a diagnostic has
+    reported a faulty memory module. The T480 has two DDR4 SO-DIMM sockets under the base cover, so
+    memory can be added or replaced without special tools.
+  objective: >-
+    Install a compatible memory module securely in a socket and confirm the computer recognises the
+    full amount of memory.
+  difficulty: moderate
+  estimated_minutes: {min: 20, max: 40}
+  skill_level: Comfortable working with small screws and plastic clips
+  safety_level: moderate
+  scope:
+    covers:
+      - ThinkPad T480 base cover removal
+      - Removing and installing SO-DIMM memory modules in either socket
+    excludes:
+      - Choosing memory for other ThinkPad models
+      - Repairs to the built-in battery or system board
+  safety:
+    hazards:
+      - {type: battery, text: "The T480 has a built-in battery under the base cover as well as the removable rear battery. Working with either connected risks short circuits."}
+      - {type: electrical, text: "Static discharge can damage memory modules and the system board."}
+    ppe:
+      - Anti-static wrist strap, or touch a bare grounded metal object before handling parts
+    isolation:
+      - Shut the computer down completely (not sleep or hibernate).
+      - Disable the built-in battery in the BIOS setup utility, or disconnect its connector once the base cover is off.
+      - Unplug the AC adapter and any cables.
+      - Remove the rear battery.
+    warnings:
+      - Never pry near the battery cells with metal tools.
+      - Handle memory modules by their edges. Do not touch the gold contacts.
+    gates:
+      - id: power-isolated
+        title: Power is disconnected
+        text: The computer is shut down, the AC adapter is unplugged and I will disable or disconnect the built-in battery before touching the board.
+        requires: acknowledge
+      - id: esd
+        title: Static protection
+        text: I am wearing an anti-static strap or have just touched grounded metal, and I will handle the module by its edges.
+        requires: acknowledge
+  tools:
+    - {tool: phillips-1, purpose: Loosen the six captive base cover screws}
+    - {tool: plastic-opening-tool, purpose: Release the clips around the base cover}
+    - {tool: nylon-spudger, purpose: Lift the internal battery connector and black sheet}
+    - {tool: esd-strap, purpose: Prevent static damage, alternatives: [Touch a grounded metal object regularly]}
+  parts:
+    - {part: ddr4-sodimm, quantity: 1, notes: "Check the maximum capacity and speed for your machine type in Lenovo PSREF before buying."}
+  prerequisites:
+    - Save your work and back up important files.
+    - Note how much memory the system reports now, so you can compare afterwards.
+  steps:
+    - title: Disable the built-in battery and shut down
+      objective: Make sure no battery can power the board while you work.
+      description: >-
+        Restart the computer and open the BIOS setup utility. Find the option that disables the
+        built-in battery and confirm it. The computer turns off. Unplug the AC adapter and every cable.
+      details: >-
+        The exact menu path depends on your BIOS version. Lenovo's maintenance manual for the T480
+        gives it. If you cannot find the option, you can disconnect the built-in battery connector
+        instead once the base cover is off (step 5).
+      highlighted_components: [internal-battery]
+      warnings:
+        - {level: caution, text: "Once disabled, the built-in battery stays off until you connect the AC adapter again."}
+      expected_result: The computer is off and no cables are connected.
+      verification: Pressing the power button does nothing while the adapter is unplugged.
+    - title: Remove the rear battery
+      objective: Take out the removable battery.
+      description: >-
+        Close the lid and turn the computer over on a soft cloth. Slide both battery locks to the
+        unlocked position, then lift the removable battery out.
+      visual: {asset: t480-underside, sequence: remove-battery, caption: "Slide both locks, then lift the battery."}
+      highlighted_components: [battery-locks, removable-battery]
+      expected_result: The rear battery is out of the computer.
+      verification: The battery bay is empty.
+      troubleshooting:
+        - If the battery does not move, one lock is not fully slid. Hold it open while lifting.
+    - title: Loosen the base cover screws
+      objective: Free the base cover.
+      description: >-
+        Loosen the six screws on the base cover with a Phillips #1 driver. They are captive and stay
+        in the cover, so turn each one until it stops pulling down rather than trying to remove it.
+      visual: {asset: t480-underside, sequence: remove-cover, caption: "Six captive screws stay in the cover."}
+      highlighted_components: [captive-screws]
+      tools: [phillips-1]
+      warnings:
+        - {level: note, text: "Use firm downward pressure so the bit does not cam out and strip the screw heads."}
+      expected_result: All six screws turn freely without lifting out.
+      verification: Every screw head is loose in its hole.
+    - title: Release the base cover clips and lift it off
+      objective: Open the computer without breaking the plastic clips.
+      description: >-
+        Insert an opening tool into the seam at a corner and work it around the perimeter to pop the
+        clips. Release the clips near the battery bay last, then lift the cover away.
+      details: >-
+        Lift slowly. If the cover resists in one place, a clip is still engaged there. Move the tool
+        to that spot instead of pulling harder.
+      visual: {asset: t480-underside, view: cover-removed, caption: "Base cover removed: built-in battery and memory area."}
+      highlighted_components: [base-cover]
+      tools: [plastic-opening-tool]
+      warnings:
+        - {level: caution, text: "Do not use metal pry tools near the battery."}
+      expected_result: The base cover is off and the internal parts are visible.
+      verification: The cover comes away without any clip snapping.
+    - title: Disconnect the built-in battery if you did not disable it
+      objective: Guarantee the board is unpowered.
+      description: >-
+        If you disabled the built-in battery in the BIOS, you can skip this step. Otherwise remove the
+        two screws holding the built-in battery and lift its connector straight up from its socket
+        with a spudger.
+      highlighted_components: [internal-battery]
+      tools: [nylon-spudger, phillips-1]
+      warnings:
+        - {level: danger, text: "Lift the connector by its edges. Do not pull on the wires."}
+      expected_result: The built-in battery is disconnected or disabled.
+      verification: The connector sits clear of its socket.
+    - title: Find the memory sockets
+      objective: Identify which socket to work on.
+      description: >-
+        The two memory sockets are stacked. The upper socket is under a black plastic sheet. Lift the
+        sheet back gently to reach it. Put your anti-static strap on now if you have not already.
+      visual: {asset: t480-underside, view: cover-removed, caption: "Memory sockets under the black sheet."}
+      extra_visuals:
+        - {asset: sodimm-3d, caption: "Rotate the model to see the socket, latches and module."}
+      highlighted_components: [memory-slot]
+      tools: [esd-strap, nylon-spudger]
+      expected_result: You can see the socket you want to use.
+      verification: The sheet is folded back without creasing.
+    - title: Release and remove the old module
+      objective: Take out the module you are replacing.
+      description: >-
+        Spread the metal retaining latches on both sides of the module outward at the same time. The
+        module pops up at an angle. Pull it out of the socket at that angle, holding it by the edges.
+      visual: {asset: sodimm-socket, sequence: release, caption: "Spread the latches; the module springs up and slides out."}
+      highlighted_components: [memory-latches, so-dimm]
+      expected_result: The old module is out and the socket is empty.
+      verification: Both latches return to their resting position and nothing is left in the socket.
+      troubleshooting:
+        - If the module does not rise, one latch is not spread far enough. Push both outward together.
+    - title: Install the new module
+      objective: Seat the new module fully.
+      description: >-
+        Line up the notch in the module's contacts with the key in the socket. Insert the contacts
+        into the socket at an angle, pushing until they are fully in, then press the module down
+        until both latches snap over its edges.
+      details: >-
+        Insertion angle: about the same angle the old module popped up to. Lenovo's maintenance manual
+        gives the exact figure. A correctly seated module shows almost none of its gold contacts.
+      visual: {asset: sodimm-socket, sequence: install, caption: "Angle in, then press down until the latches click."}
+      highlighted_components: [so-dimm, memory-slot, memory-latches]
+      warnings:
+        - {level: caution, text: "If the module will not go in, it is reversed or the wrong type. Do not force it."}
+      expected_result: The module lies flat and both latches hold it.
+      verification: The module does not lift when you let go, and the gold contacts are hidden in the socket.
+    - title: Reassemble
+      objective: Close the computer.
+      description: >-
+        Fold the black sheet back over the upper socket. Reconnect the built-in battery if you
+        disconnected it. Line up the base cover, press around the edge until all clips snap in, and
+        tighten the six captive screws. Refit the rear battery until both locks catch.
+      highlighted_components: [base-cover, captive-screws, removable-battery]
+      tools: [phillips-1]
+      expected_result: The computer is closed with the cover flush all round.
+      verification: No gap along the cover seam and both battery locks are in the locked position.
+    - title: Power on and check the memory
+      objective: Confirm the computer recognises the new memory.
+      description: >-
+        Connect the AC adapter. This re-enables a built-in battery that was disabled in the BIOS.
+        Turn the computer on. It may take longer than usual on the first start while it trains the
+        new memory. Check the installed memory in the BIOS or the operating system.
+      expected_result: The computer starts and reports the expected total memory.
+      verification: The reported total equals the sum of the installed modules.
+      troubleshooting:
+        - If the screen stays black or the computer beeps, remove the module and reseat it.
+        - If the reported memory is lower than expected, check the module is supported for your machine type.
+  completion:
+    final_checks:
+      - Base cover flush and all six screws tightened
+      - Rear battery locked in place
+      - Built-in battery re-enabled or reconnected
+    testing_procedure:
+      - Start the computer with the adapter connected.
+      - Check total memory in the BIOS and in the operating system.
+      - Run the memory test included with Lenovo Diagnostics or your operating system.
+    expected_condition: The computer starts normally and reports the full installed memory.
+    verification_tests:
+      - Memory test completes with no errors
+    post_repair_issues:
+      - Random crashes after the upgrade can point to an incompatible or faulty module. Test with one module at a time.
+    maintenance:
+      - Keep the anti-static bag from the new module to store the old one.
+  specifications:
+    - {label: "Memory sockets", value: "2 × DDR4 SO-DIMM", verification: sourced, source: "iFixit guide 139943"}
+    - {label: "Base cover screws", value: "6 captive screws, Phillips #1", verification: sourced, source: "iFixit guide 139943"}
+    - {label: "Built-in battery screws", value: "2 screws, 4.6 mm", verification: sourced, source: "iFixit guide 139943"}
+    - {label: "Maximum supported memory", value: "Check Lenovo PSREF for your machine type", verification: requires_verification}
+    - {label: "Supported memory speed", value: "Check Lenovo PSREF for your machine type", verification: requires_verification}
+    - {label: "BIOS path to disable the built-in battery", value: "Varies by BIOS version; see the Lenovo maintenance manual", verification: requires_verification}
+    - {label: "Module insertion angle", value: "See the Lenovo maintenance manual", verification: requires_verification}
+  references:
+    - title: Lenovo ThinkPad T480 RAM Replacement (guide 139943)
+      publisher: iFixit
+      accessed: "2026-12-17"
+      note: Disable battery, power down and unplug; six captive PH1 screws; perimeter clips; two battery locks; built-in battery two screws and connector; two DDR4 SO-DIMM sockets, upper under a black sheet; spread the arms, remove at an angle.
+    - title: ThinkPad T480 Hardware Maintenance Manual
+      publisher: Lenovo
+      note: Gives the BIOS menu path and insertion angle. Could not be read on 2026-12-17, so those values are marked as needing verification.

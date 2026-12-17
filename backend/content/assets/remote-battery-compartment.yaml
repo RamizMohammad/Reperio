@@ -1,0 +1,339 @@
+# Generated diagram/model specification. Edit here or through the admin media editor.
+slug: remote-battery-compartment
+kind: diagram
+title: Remote control battery compartment
+alt: Rear of a remote control with two cells, spring and flat contacts, and leak residue on two contacts.
+spec:
+  viewBox: 0 0 640 370
+  note: Schematic, not to scale
+  layers:
+  - id: housing
+    name: Housing
+  - id: batteries
+    name: Cells
+  - id: contacts
+    name: Contacts
+  - id: corrosion
+    name: Leak residue
+  - id: tools
+    name: Tools
+    visible: false
+  elements:
+  - id: housing
+    layer: housing
+    shape: rect
+    role: body
+    attrs:
+      x: 60
+      y: 50
+      width: 520
+      height: 240
+      rx: 18
+    label: Remote housing (rear)
+    component: housing
+  - id: compartment
+    layer: housing
+    shape: rect
+    role: body
+    attrs:
+      x: 110
+      y: 100
+      width: 420
+      height: 150
+      rx: 6
+    label: Battery compartment
+    component: battery-compartment
+  - id: divider
+    layer: housing
+    shape: line
+    role: detail
+    attrs:
+      x1: 110
+      y1: 175
+      x2: 530
+      y2: 175
+  - id: cover
+    layer: housing
+    shape: rect
+    role: ghost
+    attrs:
+      x: 110
+      y: 308
+      width: 420
+      height: 40
+      rx: 6
+    label: Battery cover (removed)
+    component: battery-cover
+  - id: cell-1
+    layer: batteries
+    shape: rect
+    role: part
+    attrs:
+      x: 150
+      y: 112
+      width: 330
+      height: 52
+      rx: 10
+    label: Cell 1
+    component: batteries
+    explode:
+      dx: 0
+      dy: -70
+  - id: cell-1-pos
+    layer: batteries
+    shape: rect
+    role: part
+    attrs:
+      x: 480
+      y: 125
+      width: 14
+      height: 26
+      rx: 3
+    component: batteries
+    explode:
+      dx: 0
+      dy: -70
+  - id: cell-2
+    layer: batteries
+    shape: rect
+    role: part
+    attrs:
+      x: 170
+      y: 186
+      width: 330
+      height: 52
+      rx: 10
+    label: Cell 2
+    component: batteries
+    explode:
+      dx: 0
+      dy: 90
+  - id: cell-2-pos
+    layer: batteries
+    shape: rect
+    role: part
+    attrs:
+      x: 156
+      y: 199
+      width: 14
+      height: 26
+      rx: 3
+    component: batteries
+    explode:
+      dx: 0
+      dy: 90
+  - id: spring-1
+    layer: contacts
+    shape: polyline
+    role: part
+    attrs:
+      points: 116,138 122,124 128,152 134,124 140,152 148,138
+    label: Spring contact (−)
+    component: spring-contact
+  - id: flat-1
+    layer: contacts
+    shape: rect
+    role: part
+    attrs:
+      x: 498
+      y: 118
+      width: 10
+      height: 40
+    label: Flat contact (+)
+    component: flat-contact
+  - id: flat-2
+    layer: contacts
+    shape: rect
+    role: part
+    attrs:
+      x: 142
+      y: 192
+      width: 10
+      height: 40
+    label: Flat contact (+)
+    component: flat-contact
+  - id: spring-2
+    layer: contacts
+    shape: polyline
+    role: part
+    attrs:
+      points: 500,212 506,198 512,226 518,198 524,226 528,212
+    label: Spring contact (−)
+    component: spring-contact
+  - id: residue-1
+    layer: corrosion
+    shape: ellipse
+    role: hazard
+    attrs:
+      cx: 128
+      cy: 140
+      rx: 24
+      ry: 19
+    label: Leak residue (potassium hydroxide)
+    component: corrosion
+  - id: residue-2
+    layer: corrosion
+    shape: ellipse
+    role: hazard
+    attrs:
+      cx: 514
+      cy: 214
+      rx: 22
+      ry: 17
+    label: Leak residue
+    component: corrosion
+  - id: swab-stick
+    layer: tools
+    shape: rect
+    role: annotation
+    attrs:
+      x: 596
+      y: 10
+      width: 6
+      height: 88
+      rx: 3
+    label: Cotton swab
+  - id: swab-tip
+    layer: tools
+    shape: ellipse
+    role: annotation
+    attrs:
+      cx: 599
+      cy: 104
+      rx: 9
+      ry: 12
+  callouts:
+  - target: residue-1
+    x: 24
+    y: 330
+    text: 'Caustic residue: gloves and eye protection'
+  - target: spring-2
+    x: 600
+    y: 300
+    text: Spring = negative (−)
+  views:
+  - id: before
+    label: Leaking (before)
+    layers:
+    - housing
+    - batteries
+    - contacts
+    - corrosion
+  - id: exposed
+    label: Cells removed
+    layers:
+    - housing
+    - contacts
+    - corrosion
+  - id: after
+    label: Cleaned (after)
+    layers:
+    - housing
+    - contacts
+  sequences:
+  - id: remove-cells
+    title: Remove the leaking cells
+    frames:
+    - duration: 1.4
+      caption: Note which way each cell faces before removing it.
+      highlight:
+      - cell-1
+      - cell-2
+    - duration: 1.6
+      caption: Lift each cell out from its positive end.
+      highlight:
+      - cell-1
+      - cell-1-pos
+      transforms:
+        cell-1:
+          dy: -150
+          opacity: 0.25
+        cell-1-pos:
+          dy: -150
+          opacity: 0.25
+    - duration: 1.6
+      caption: Bag the leaking cells for disposal.
+      highlight:
+      - cell-2
+      - cell-2-pos
+      transforms:
+        cell-1:
+          dy: -150
+          opacity: 0
+        cell-1-pos:
+          dy: -150
+          opacity: 0
+        cell-2:
+          dy: 150
+          opacity: 0.25
+        cell-2-pos:
+          dy: 150
+          opacity: 0.25
+  - id: neutralise
+    title: Neutralise and dry the contacts
+    frames:
+    - duration: 1.2
+      caption: Residue sits on the contacts.
+      highlight:
+      - residue-1
+      - residue-2
+      hidden:
+      - cell-1
+      - cell-1-pos
+      - cell-2
+      - cell-2-pos
+    - duration: 1.6
+      caption: Dab a few drops of vinegar or lemon juice on the residue.
+      hidden:
+      - cell-1
+      - cell-1-pos
+      - cell-2
+      - cell-2-pos
+      show: &id001
+      - swab-stick
+      - swab-tip
+      highlight:
+      - residue-1
+      transforms:
+        swab-stick:
+          dx: -471
+          dy: 24
+        swab-tip:
+          dx: -471
+          dy: 24
+    - duration: 1.6
+      caption: It fizzes while it neutralises. Repeat until it stops.
+      hidden:
+      - cell-1
+      - cell-1-pos
+      - cell-2
+      - cell-2-pos
+      show: *id001
+      highlight:
+      - residue-2
+      transforms:
+        residue-1:
+          opacity: 0.15
+        swab-stick:
+          dx: -85
+          dy: 98
+        swab-tip:
+          dx: -85
+          dy: 98
+    - duration: 1.4
+      caption: Dry completely, then buff the contacts with an eraser.
+      hidden:
+      - cell-1
+      - cell-1-pos
+      - cell-2
+      - cell-2-pos
+      highlight:
+      - spring-1
+      - flat-1
+      - flat-2
+      - spring-2
+      transforms:
+        residue-1:
+          opacity: 0
+        residue-2:
+          opacity: 0

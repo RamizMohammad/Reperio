@@ -1,0 +1,78 @@
+- slug: electronics
+  name: Electronics
+  icon: cpu
+  description: Laptops, remotes, phones, audio and other battery- or mains-powered devices.
+  intro: >-
+    Most electronics failures come from power (batteries, chargers, connectors), heat, liquid and
+    worn mechanical parts such as hinges and buttons. Procedures here separate user-serviceable
+    parts from work that needs a technician, and always start by removing every power source.
+  children:
+    - {slug: "laptops", name: "Laptops and computers", icon: "laptop", description: "Notebook and desktop computers."}
+    - {slug: "remotes-small-devices", name: "Remotes and small devices", icon: "radio", description: "Battery-powered handheld devices."}
+    - {slug: "phones-tablets", name: "Phones and tablets", icon: "smartphone", description: "Mobile devices with sealed lithium-ion batteries."}
+- slug: automotive
+  name: Automotive
+  icon: car
+  description: Routine checks and maintenance for cars and light vehicles.
+  intro: >-
+    Vehicle work combines heavy mass, stored energy and traffic. The guides here focus on checks an
+    owner can do safely with the vehicle parked, and they defer to the owner's manual for every
+    vehicle-specific value.
+  children:
+    - {slug: "tyres-wheels", name: "Tyres and wheels", icon: "circle-dot", description: "Pressure, tread and wheel checks."}
+    - {slug: "engine-fluids", name: "Engine and fluids", icon: "droplet", description: "Oil, coolant and other fluid checks."}
+- slug: home-appliances
+  name: Home Appliances
+  icon: washing-machine
+  description: Washing machines, dishwashers, fridges and kitchen appliances.
+  intro: >-
+    Appliances run on mains power and often water, so isolation comes first: unplug, turn off the
+    water tap and let hot water cool. Many common faults, such as blocked filters, are user
+    maintenance described in the instruction manual.
+  children:
+    - {slug: "laundry", name: "Laundry", icon: "washing-machine", description: "Washing machines and dryers."}
+    - {slug: "kitchen", name: "Kitchen", icon: "utensils", description: "Dishwashers, ovens and small kitchen appliances."}
+- slug: industrial-equipment
+  name: Industrial Equipment
+  icon: factory
+  description: Compressors, pumps, motors and plant equipment.
+  intro: >-
+    Industrial equipment work normally requires lockout/tagout, permits and trained personnel.
+    Reperio documents inspection-level tasks and points to the manufacturer's service documentation
+    for everything else.
+- slug: mechanical-systems
+  name: Mechanical Systems
+  icon: cog
+  description: Bicycles, drivetrains, gears, bearings and linkages.
+  intro: >-
+    Mechanical systems wear gradually. Measuring wear against a published limit, rather than waiting
+    for a failure, protects the more expensive parts that a worn component damages.
+  children:
+    - {slug: "bicycles", name: "Bicycles", icon: "bike", description: "Drivetrains, brakes and wheels."}
+- slug: plumbing
+  name: Plumbing
+  icon: droplets
+  description: Taps, valves, drains and water supply fittings.
+  intro: Shut off the water supply at the nearest isolation valve before opening any fitting.
+- slug: electrical
+  name: Electrical
+  icon: zap
+  description: Household wiring, lighting and electrical accessories.
+  intro: >-
+    Fixed mains wiring is regulated work in many countries. Reperio covers only tasks that do not
+    involve opening live circuits, and marks anything else as qualified work.
+- slug: tools-machinery
+  name: Tools and Machinery
+  icon: drill
+  description: Power tools, garden machinery and workshop equipment.
+  intro: Remove the battery or unplug the tool before any adjustment or blade change.
+- slug: furniture
+  name: Furniture
+  icon: armchair
+  description: Chairs, tables, beds, hinges and fittings.
+  intro: Most furniture repairs are about fasteners, joints and hardware.
+- slug: other-equipment
+  name: Other Equipment
+  icon: package
+  description: Anything that does not fit another category.
+  intro: Products here are waiting for a better category.

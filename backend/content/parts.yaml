@@ -1,0 +1,21 @@
+- slug: alkaline-aa-cells
+  name: Alkaline AA cells (replacement)
+  function: Power the device. Replace all cells in the set at the same time.
+  compatibility: Use the size and chemistry marked in the battery compartment.
+  replacement_info: Fit new cells only after the compartment is completely dry.
+  verification: sourced
+- slug: ddr4-sodimm
+  name: DDR4 SO-DIMM memory module
+  reference_number: null
+  function: System memory (RAM).
+  compatibility: >-
+    ThinkPad T480 uses DDR4 SO-DIMM modules (iFixit guide 139943). Supported speeds, capacities and
+    Lenovo FRU numbers require verification against Lenovo PSREF for your machine type.
+  replacement_info: Match type, speed and voltage; check total capacity against Lenovo's published maximum.
+  verification: requires_verification
+- slug: bicycle-chain
+  name: Bicycle chain (speed-matched)
+  function: Transmits pedalling force from chainring to cassette.
+  compatibility: Must match your drivetrain's number of speeds and the manufacturer's chain standard.
+  replacement_info: Chain length and connecting method depend on the drivetrain manufacturer's instructions.
+  verification: requires_verification
